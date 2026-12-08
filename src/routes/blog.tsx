@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { PenLine } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { SiteMobileMenu } from "@/components/site-mobile-menu";
 import { useI18n } from "@/i18n";
 import { docLang, docsQueries } from "@/lib/docs";
 import { useLocalePrefix } from "@/lib/locale-link";
@@ -49,6 +50,7 @@ export function BlogLayout() {
               </Link>
             ) : null}
             <LanguageSwitcher />
+            <SiteMobileMenu />
           </div>
         </div>
       </header>

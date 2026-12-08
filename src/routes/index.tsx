@@ -9,6 +9,7 @@ import { docLang, pick } from "@/lib/docs";
 import { canonical, breadcrumbSchema, jsonLd, organizationSchema, websiteSchema, faqSchema, softwareApplicationSchema } from "@/lib/seo";
 import { useLocalePrefix } from "@/lib/locale-link";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { SiteMobileMenu } from "@/components/site-mobile-menu";
 import {
   CountUp,
   FlightLines,
@@ -396,10 +397,11 @@ function Header() {
           <LanguageSwitcher />
           <Link
             to={`${lp}/download`}
-            className="rounded-full bg-ink text-cream text-sm font-semibold px-5 py-2.5 shadow-card hover:bg-ink/90 transition shine"
+            className="hidden sm:inline-flex rounded-full bg-ink text-cream text-sm font-semibold px-5 py-2.5 shadow-card hover:bg-ink/90 transition shine"
           >
             {t("nav.download")}
           </Link>
+          <SiteMobileMenu />
         </div>
       </div>
     </header>

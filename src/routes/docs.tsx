@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Search, PenLine, Download } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { SiteMobileMenu } from "@/components/site-mobile-menu";
 import { useI18n } from "@/i18n";
 import {
   docLang,
@@ -116,6 +117,7 @@ export function DocsLayout() {
               </Link>
             ) : null}
             <LanguageSwitcher />
+            <SiteMobileMenu />
             <Link
               to={`${lp}/download`}
               className="hidden sm:inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2 text-sm font-semibold text-white bg-gradient-to-br from-brand to-sunset shadow-[0_6px_16px_-6px_rgba(208,72,45,.6)] hover:opacity-95 transition"
