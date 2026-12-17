@@ -257,6 +257,37 @@ PAGES.append({
 - 按订阅或分组组织，每个节点显示**协议徽章**（VLESS / Hy2 / SS 等）、**地区旗标**和**实测延迟**。
 - 延迟列按颜色区分优劣，支持按延迟排序快速找出最快节点。
 
+## 测速原理：延迟数字是怎么来的
+
+同一个「测速」按钮，连接前和连接后跑的是**两套完全不同的机制**——分清这个区别，才不会误读数字。
+
+### 未连接时：TCP 握手，测「入口有多远」
+
+内核未运行时，测速对每个节点向 `server:port` 做**裸 TCP 连接**（每节点并发探测 2 次取平均），算出延迟、抖动和丢包。
+
+它只回答一个问题：**入口能不能连上、有多远**。TCP 握手成功不代表节点可用——密码错误、协议被识别封锁、落地端拥堵，握手照样成功。所以它适合筛"死节点"，不适合预测实际速度。
+
+### 连接后：HTTP 204 探测，测「全链路」
+
+内核跑起来后，测速换一条路：AirLane 通过本地核心 API 让**每个节点自己**去请求 `http://www.gstatic.com/generate_204` 并计时往返。
+
+这条路覆盖完整链路：**你的设备 → 入口 → 代理协议 → 落地 → 目标**。两点值得知道：
+
+- **测的是每个节点自己的链路**——不用把它设为出口也能测，结果与你当前选谁无关
+- 探测流量由代理核心内部发出，不经过 TUN / 系统代理，结果不受当前接管模式影响
+
+generate_204 返回空响应，测的是**可达性 + 延迟**，不是带宽——它告诉你"这条链路多快能到"，不告诉你"这条链路有多宽"。
+
+### url-test 自动测速：无人值守的同款探测
+
+出口池的「自动测速」选择器用的是同一个 HTTP 204 探测：内核按固定间隔（默认 15 分钟，可在参数设置调整）轮询池内每个成员节点，自动把出口钉在当前延迟最低的节点上。
+
+### 出口 IP 探测
+
+连接状态下测完一轮，AirLane 还会对当前出口做一次归属查询（经本地代理口查 ip-api），把真实出口 IP 显示在节点卡片上——这是确认"流量确实从预期的国家/运营商出去"的最直接证据。
+
+<div class="co note"><div><div class="co-t">关于探测目标 generate_204</div>www.gstatic.com 是 Google 的静态资源域，也是 Clash / sing-box 系客户端全行业通用的连通性探测端点（HTTP 204 的本义就是"我活着"）——不是 AirLane 特有的选择。它通常可以直连，这让「直连 vs 节点」的对比有参照意义；代价是 url-test 每个周期会让池内每个节点各向这个域名发一次请求，在意探测指纹的话知道这一点即可。</div></div>
+
 ## 自动去重
 
 <div class="shot"><div class="frame"><span class="frame-t">去重报告</span><img class="frame-img" src="{IMG}/nodes/dedup.png" alt="订阅去重报告：合并前后节点数对比"></div><p class="cap">去重报告：导入前后节点数对比，重复节点按指纹合并</p></div>
@@ -294,6 +325,37 @@ PAGES.append({
 
 - Organized by subscription or group. Each node shows a **protocol badge** (VLESS / Hy2 / SS…), **region flag** and **measured latency**.
 - Latency is color-coded; sort by it to surface the fastest nodes.
+
+## How latency is measured: what the number actually means
+
+The same "Speed test" button runs **two entirely different mechanisms** depending on whether the core is connected — knowing the difference keeps you from misreading the numbers.
+
+### While disconnected: TCP handshake — measuring "how far is the door"
+
+With no connection running, the test makes a **bare TCP connect** to each node's `server:port` (2 concurrent probes per node, averaged) and derives latency, jitter and packet loss.
+
+It answers exactly one question: **is the entry reachable, and how far away is it**. A successful handshake does not mean the node works — a wrong password, a blocked protocol, or a congested exit all still handshake fine. Use it to filter dead nodes, not to predict real-world speed.
+
+### While connected: HTTP 204 probe — measuring the full chain
+
+Once the core is up, testing switches paths: AirLane asks the local core API to have **each node itself** fetch `http://www.gstatic.com/generate_204` and times the round trip.
+
+That path covers the complete chain: **your device → entry → proxy protocol → landing → destination**. Two things worth knowing:
+
+- **Every node is tested on its own chain** — you don't have to set a node as the exit to measure it; results are independent of your current selection
+- Probe traffic is issued inside the proxy core, bypassing TUN / system proxy, so results aren't skewed by the current takeover mode
+
+generate_204 returns an empty body — it measures **reachability + latency, not bandwidth**. It tells you how fast a chain responds, not how wide the pipe is.
+
+### url-test: the same probe, unattended
+
+Behind the "Auto (url-test)" pool selector is this identical HTTP 204 probe: the core polls every member node on a fixed interval (15 minutes by default, adjustable in settings) and pins the exit to whichever member currently has the lowest latency.
+
+### Exit IP lookup
+
+After a connected test round, AirLane also resolves the current exit's geolocation (via the local proxy port against ip-api) and shows the real exit IP on the node card — the most direct proof that traffic really leaves through the country/carrier you expect.
+
+<div class="co note"><div><div class="co-t">About the generate_204 target</div>www.gstatic.com is a Google static-asset domain and the industry-standard connectivity endpoint across Clash / sing-box clients (HTTP 204 literally means "I'm alive") — not an AirLane-specific choice. It's usually directly reachable, which gives the "direct vs node" comparison a baseline; the tradeoff is that every url-test cycle makes each pool member send one request to that domain — worth knowing if probe fingerprints matter to you.</div></div>
 
 ## Automatic dedup
 
