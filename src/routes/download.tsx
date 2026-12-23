@@ -67,12 +67,16 @@ export function DownloadPage() {
   const locale = useI18n().locale;
   const lp = useLocalePrefix();
   const loaderData = useLoaderData({ strict: false }) as
-    | { release: ReleaseInfo; primaryId: string }
+    | { release: ReleaseInfo; android: ReleaseInfo; primaryId: string }
     | undefined;
   const release = loaderData?.release;
+  const android = loaderData?.android;
   const primaryId = loaderData?.primaryId ?? "github";
   const notes = release?.body
     ? splitReleaseNotes(release.body, locale.startsWith("zh") ? "zh" : "en")
+    : "";
+  const androidNotes = android?.body
+    ? splitReleaseNotes(android.body, locale.startsWith("zh") ? "zh" : "en")
     : "";
 
   // Map release assets to platform cards by file extension — new platform
@@ -155,8 +159,9 @@ export function DownloadPage() {
 
         <div className="space-y-4">
           {platforms.map((p) => {
+            const src = p.name === "Android" ? android : release;
             const assets =
-              release?.assets.filter((a) =>
+              src?.assets.filter((a) =>
                 platformAssetMatch[p.name]?.test(a.name),
               ) ?? [];
             return (
@@ -174,6 +179,13 @@ export function DownloadPage() {
                       <p className="text-sm text-muted-foreground">{p.arch}</p>
                     </div>
                   </div>
+                  {p.name === "Android" && assets.length > 0 && android && (
+                    <span className="text-xs font-mono text-muted-foreground text-right">
+                      {android.tag_name.replace(/^android-/, "")}
+                      {" · "}
+                      <span className="text-brand font-semibold">Beta</span>
+                    </span>
+                  )}
                   {assets.length === 0 && (
                     <span className="block text-xs font-mono text-muted-foreground">
                       {p.status}
@@ -238,6 +250,20 @@ export function DownloadPage() {
             </h2>
             <div className="markdown-body mt-4">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{notes}</ReactMarkdown>
+            </div>
+          </section>
+        ) : null}
+
+        {androidNotes ? (
+          <section className="mt-4 rounded-2xl border border-border bg-card/60 p-6 shadow-card">
+            <h2 className="flex items-center gap-3 font-display text-xl text-foreground">
+              {t("pages.download.releaseNotes")}
+              <span className="font-mono text-xs font-normal text-muted-foreground">
+                {android?.tag_name} · Beta
+              </span>
+            </h2>
+            <div className="markdown-body mt-4">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{androidNotes}</ReactMarkdown>
             </div>
           </section>
         ) : null}

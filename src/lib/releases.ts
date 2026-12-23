@@ -6,6 +6,11 @@
 
 const UPSTREAM =
   "https://api.github.com/repos/MirrorGroup/AirLane-releases/releases/latest";
+// Android ships as a separate prerelease line tagged android-v*. The
+// /latest endpoint skips prereleases, so the download page lists recent
+// releases and picks the newest android-* one.
+const LIST_UPSTREAM =
+  "https://api.github.com/repos/MirrorGroup/AirLane-releases/releases?per_page=20";
 export const RELEASES_REPO = "https://github.com/MirrorGroup/AirLane-releases";
 export const MIRROR_BASE = "https://www.airlane.cloud";
 export const MIRROR_PATH = "/api/releases/download/";
@@ -98,25 +103,44 @@ const FALLBACK: ReleaseInfo = {
   ],
 };
 
+// Fallback for the Android line (prerelease, tagged android-v*) — keeps
+// the APK card populated if GitHub is down and the cache is cold.
+const ANDROID_FALLBACK: ReleaseInfo = {
+  tag_name: "android-v1.0.9",
+  name: "Airlane Android v1.0.9 Beta",
+  published_at: "2026-12-22T23:19:22Z",
+  html_url: `${RELEASES_REPO}/releases/tag/android-v1.0.9`,
+  body: "",
+  assets: [
+    {
+      name: "airlane-v1.0.9-arm64.apk",
+      size: 62 * 1024 * 1024,
+      browser_download_url: `${MIRROR_BASE}${MIRROR_PATH}airlane-v1.0.9-arm64.apk`,
+      github_url: `${RELEASES_REPO}/releases/download/android-v1.0.9/airlane-v1.0.9-arm64.apk`,
+      mirrors: buildMirrors(
+        "airlane-v1.0.9-arm64.apk",
+        `${RELEASES_REPO}/releases/download/android-v1.0.9/airlane-v1.0.9-arm64.apk`,
+      ),
+    },
+  ],
+};
+
 let cache: { data: ReleaseInfo; at: number } | null = null;
 let inflight: Promise<ReleaseInfo> | null = null;
+let androidCache: { data: ReleaseInfo; at: number } | null = null;
+let androidInflight: Promise<ReleaseInfo> | null = null;
 
-async function fetchUpstream(): Promise<ReleaseInfo> {
-  const res = await fetch(UPSTREAM, {
-    headers: {
-      accept: "application/vnd.github+json",
-      "user-agent": "airlane-web",
-    },
-  });
-  if (!res.ok) throw new Error(`github ${res.status}`);
-  const raw = (await res.json()) as {
-    tag_name: string;
-    name: string;
-    published_at: string;
-    html_url: string;
-    body?: string;
-    assets?: { name: string; size: number; browser_download_url: string }[];
-  };
+type RawRelease = {
+  tag_name: string;
+  name: string;
+  published_at: string;
+  html_url: string;
+  body?: string;
+  draft?: boolean;
+  assets?: { name: string; size: number; browser_download_url: string }[];
+};
+
+function mapRelease(raw: RawRelease): ReleaseInfo {
   return {
     tag_name: raw.tag_name,
     name: raw.name,
@@ -131,6 +155,33 @@ async function fetchUpstream(): Promise<ReleaseInfo> {
       mirrors: buildMirrors(a.name, a.browser_download_url),
     })),
   };
+}
+
+async function fetchUpstream(): Promise<ReleaseInfo> {
+  const res = await fetch(UPSTREAM, {
+    headers: {
+      accept: "application/vnd.github+json",
+      "user-agent": "airlane-web",
+    },
+  });
+  if (!res.ok) throw new Error(`github ${res.status}`);
+  return mapRelease(await res.json());
+}
+
+async function fetchAndroidUpstream(): Promise<ReleaseInfo> {
+  const res = await fetch(LIST_UPSTREAM, {
+    headers: {
+      accept: "application/vnd.github+json",
+      "user-agent": "airlane-web",
+    },
+  });
+  if (!res.ok) throw new Error(`github ${res.status}`);
+  const list = (await res.json()) as RawRelease[];
+  const android = list.find(
+    (r) => !r.draft && r.tag_name.startsWith("android-"),
+  );
+  if (!android) throw new Error("no android release");
+  return mapRelease(android);
 }
 
 const CJK_RANGE = "\\u3400-\\u4dbf\\u4e00-\\u9fff";
@@ -186,13 +237,35 @@ export async function getLatestRelease(): Promise<ReleaseInfo> {
   return inflight;
 }
 
+export async function getAndroidRelease(): Promise<ReleaseInfo> {
+  if (androidCache && Date.now() - androidCache.at < CACHE_TTL_MS)
+    return androidCache.data;
+  if (!androidInflight) {
+    androidInflight = fetchAndroidUpstream()
+      .then((data) => {
+        androidCache = { data, at: Date.now() };
+        return data;
+      })
+      .catch(() => androidCache?.data ?? ANDROID_FALLBACK)
+      .finally(() => {
+        androidInflight = null;
+      });
+  }
+  return androidInflight;
+}
+
 /** Resolve a mirror path segment back to an upstream GitHub asset URL.
- *  Only names published in the latest release are accepted — the proxy is
- *  not open-ended. */
+ *  Only names published in the latest or android release are accepted —
+ *  the proxy is not open-ended. */
 export async function resolveAssetUrl(
   filename: string,
 ): Promise<{ url: string; size: number } | null> {
-  const release = await getLatestRelease();
-  const asset = release.assets.find((a) => a.name === filename);
+  const [release, android] = await Promise.all([
+    getLatestRelease(),
+    getAndroidRelease(),
+  ]);
+  const asset = [...release.assets, ...android.assets].find(
+    (a) => a.name === filename,
+  );
   return asset ? { url: asset.github_url, size: asset.size } : null;
 }
