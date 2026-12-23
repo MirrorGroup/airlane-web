@@ -34,6 +34,12 @@ export const Route = createFileRoute("/download")({
       { property: "og:url", content: canonical("/download") },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "下载 AirLane — 跨平台网络编排客户端" },
+      {
+        name: "twitter:description",
+        content:
+          "支持 Windows、macOS、Linux、Android 与 iOS。基于 sing-box 的现代网络编排平台。",
+      },
+      { name: "twitter:image", content: canonical("/brand/og-image.png") },
     ],
     links: [
       { rel: "canonical", href: canonical("/download") },

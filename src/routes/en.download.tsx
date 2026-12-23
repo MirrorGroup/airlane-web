@@ -25,8 +25,15 @@ export const Route = createFileRoute("/en/download")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonical("/en/download") },
       { property: "og:locale", content: "en_US" },
+      { property: "og:image", content: canonical("/brand/og-image-en.png") },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Download AirLane — Cross-Platform Network Orchestration Client" },
+      {
+        name: "twitter:description",
+        content:
+          "Available for Windows, macOS, Linux, Android and iOS. A modern network orchestration platform built on sing-box.",
+      },
+      { name: "twitter:image", content: canonical("/brand/og-image-en.png") },
     ],
     links: [
       { rel: "canonical", href: canonical("/en/download") },
