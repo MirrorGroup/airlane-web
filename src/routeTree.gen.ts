@@ -70,11 +70,13 @@ import { Route as EnV2raynAlternativeRouteImport } from './routes/en.v2rayn-alte
 import { Route as EnVlessRealityClientRouteImport } from './routes/en.vless-reality-client'
 import { Route as EnVmessClientRouteImport } from './routes/en.vmess-client'
 import { Route as EnWireguardClientRouteImport } from './routes/en.wireguard-client'
+import { Route as ApiAppLinksDotjsonRouteImport } from './routes/api/app/links[.]json'
 import { Route as ApiReleasesLatestRouteImport } from './routes/api/releases/latest'
 import { Route as EnBlogIndexRouteImport } from './routes/en.blog.index'
 import { Route as EnBlogSlugRouteImport } from './routes/en.blog.$slug'
 import { Route as EnDocsIndexRouteImport } from './routes/en.docs.index'
 import { Route as EnDocsSlugRouteImport } from './routes/en.docs.$slug'
+import { Route as ApiPublicAccountDeleteRouteImport } from './routes/api/public/account/delete'
 import { Route as ApiPublicDevicesResourcesRouteImport } from './routes/api/public/devices/resources'
 import { Route as ApiPublicDevicesStatusRouteImport } from './routes/api/public/devices/status'
 import { Route as ApiPublicPairClaimRouteImport } from './routes/api/public/pair/claim'
@@ -386,6 +388,11 @@ const EnWireguardClientRoute = EnWireguardClientRouteImport.update({
   path: '/wireguard-client',
   getParentRoute: () => EnRoute,
 } as any)
+const ApiAppLinksDotjsonRoute = ApiAppLinksDotjsonRouteImport.update({
+  id: '/api/app/links.json',
+  path: '/api/app/links.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiReleasesLatestRoute = ApiReleasesLatestRouteImport.update({
   id: '/api/releases/latest',
   path: '/api/releases/latest',
@@ -410,6 +417,11 @@ const EnDocsSlugRoute = EnDocsSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => EnDocsRoute,
+} as any)
+const ApiPublicAccountDeleteRoute = ApiPublicAccountDeleteRouteImport.update({
+  id: '/api/public/account/delete',
+  path: '/api/public/account/delete',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicDevicesResourcesRoute =
   ApiPublicDevicesResourcesRouteImport.update({
@@ -501,11 +513,13 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/en/': typeof EnIndexRoute
+  '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/docs/$slug': typeof EnDocsSlugRoute
   '/en/blog/': typeof EnBlogIndexRoute
   '/en/docs/': typeof EnDocsIndexRoute
+  '/api/public/account/delete': typeof ApiPublicAccountDeleteRoute
   '/api/public/devices/resources': typeof ApiPublicDevicesResourcesRoute
   '/api/public/devices/status': typeof ApiPublicDevicesStatusRoute
   '/api/public/pair/claim': typeof ApiPublicPairClaimRoute
@@ -569,11 +583,13 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/docs': typeof DocsIndexRoute
   '/en': typeof EnIndexRoute
+  '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/docs/$slug': typeof EnDocsSlugRoute
   '/en/blog': typeof EnBlogIndexRoute
   '/en/docs': typeof EnDocsIndexRoute
+  '/api/public/account/delete': typeof ApiPublicAccountDeleteRoute
   '/api/public/devices/resources': typeof ApiPublicDevicesResourcesRoute
   '/api/public/devices/status': typeof ApiPublicDevicesStatusRoute
   '/api/public/pair/claim': typeof ApiPublicPairClaimRoute
@@ -643,11 +659,13 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/en/': typeof EnIndexRoute
+  '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/docs/$slug': typeof EnDocsSlugRoute
   '/en/blog/': typeof EnBlogIndexRoute
   '/en/docs/': typeof EnDocsIndexRoute
+  '/api/public/account/delete': typeof ApiPublicAccountDeleteRoute
   '/api/public/devices/resources': typeof ApiPublicDevicesResourcesRoute
   '/api/public/devices/status': typeof ApiPublicDevicesStatusRoute
   '/api/public/pair/claim': typeof ApiPublicPairClaimRoute
@@ -718,11 +736,13 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/docs/'
     | '/en/'
+    | '/api/app/links.json'
     | '/api/releases/latest'
     | '/en/blog/$slug'
     | '/en/docs/$slug'
     | '/en/blog/'
     | '/en/docs/'
+    | '/api/public/account/delete'
     | '/api/public/devices/resources'
     | '/api/public/devices/status'
     | '/api/public/pair/claim'
@@ -786,11 +806,13 @@ export interface FileRouteTypes {
     | '/blog'
     | '/docs'
     | '/en'
+    | '/api/app/links.json'
     | '/api/releases/latest'
     | '/en/blog/$slug'
     | '/en/docs/$slug'
     | '/en/blog'
     | '/en/docs'
+    | '/api/public/account/delete'
     | '/api/public/devices/resources'
     | '/api/public/devices/status'
     | '/api/public/pair/claim'
@@ -859,11 +881,13 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/docs/'
     | '/en/'
+    | '/api/app/links.json'
     | '/api/releases/latest'
     | '/en/blog/$slug'
     | '/en/docs/$slug'
     | '/en/blog/'
     | '/en/docs/'
+    | '/api/public/account/delete'
     | '/api/public/devices/resources'
     | '/api/public/devices/status'
     | '/api/public/pair/claim'
@@ -905,7 +929,9 @@ export interface RootRouteChildren {
   VlessRealityClientRoute: typeof VlessRealityClientRoute
   VmessClientRoute: typeof VmessClientRoute
   WireguardClientRoute: typeof WireguardClientRoute
+  ApiAppLinksDotjsonRoute: typeof ApiAppLinksDotjsonRoute
   ApiReleasesLatestRoute: typeof ApiReleasesLatestRoute
+  ApiPublicAccountDeleteRoute: typeof ApiPublicAccountDeleteRoute
   ApiPublicDevicesResourcesRoute: typeof ApiPublicDevicesResourcesRoute
   ApiPublicDevicesStatusRoute: typeof ApiPublicDevicesStatusRoute
   ApiPublicPairClaimRoute: typeof ApiPublicPairClaimRoute
@@ -1342,6 +1368,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnWireguardClientRouteImport
       parentRoute: typeof EnRoute
     }
+    '/api/app/links.json': {
+      id: '/api/app/links.json'
+      path: '/api/app/links.json'
+      fullPath: '/api/app/links.json'
+      preLoaderRoute: typeof ApiAppLinksDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/releases/latest': {
       id: '/api/releases/latest'
       path: '/api/releases/latest'
@@ -1376,6 +1409,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/en/docs/$slug'
       preLoaderRoute: typeof EnDocsSlugRouteImport
       parentRoute: typeof EnDocsRoute
+    }
+    '/api/public/account/delete': {
+      id: '/api/public/account/delete'
+      path: '/api/public/account/delete'
+      fullPath: '/api/public/account/delete'
+      preLoaderRoute: typeof ApiPublicAccountDeleteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/devices/resources': {
       id: '/api/public/devices/resources'
@@ -1555,7 +1595,9 @@ const rootRouteChildren: RootRouteChildren = {
   VlessRealityClientRoute: VlessRealityClientRoute,
   VmessClientRoute: VmessClientRoute,
   WireguardClientRoute: WireguardClientRoute,
+  ApiAppLinksDotjsonRoute: ApiAppLinksDotjsonRoute,
   ApiReleasesLatestRoute: ApiReleasesLatestRoute,
+  ApiPublicAccountDeleteRoute: ApiPublicAccountDeleteRoute,
   ApiPublicDevicesResourcesRoute: ApiPublicDevicesResourcesRoute,
   ApiPublicDevicesStatusRoute: ApiPublicDevicesStatusRoute,
   ApiPublicPairClaimRoute: ApiPublicPairClaimRoute,
