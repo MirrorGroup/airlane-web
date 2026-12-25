@@ -3,7 +3,8 @@ import { z } from "zod";
 
 const bodySchema = z.object({
   confirm: z.literal("delete"),
-  guest_token: z.string().min(10).max(200).optional(),
+  // Shipped clients send an explicit null for registered accounts.
+  guest_token: z.string().min(10).max(200).nullish(),
 });
 
 function json(body: unknown, status = 200) {
@@ -21,7 +22,7 @@ type IdentityRef = { id: string; kind: string; authUserId: string | null };
  */
 async function resolveCaller(
   request: Request,
-  guestToken: string | undefined,
+  guestToken: string | null | undefined,
 ): Promise<IdentityRef | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const authHeader = request.headers.get("authorization");
@@ -30,11 +31,14 @@ async function resolveCaller(
     const token = authHeader.slice(7).trim();
     const { data, error } = await supabaseAdmin.auth.getUser(token);
     if (error || !data.user) return null;
-    const { data: identity } = await supabaseAdmin
+    const { data: identity, error: identityError } = await supabaseAdmin
       .from("identities")
       .select("id, kind, auth_user_id")
       .eq("auth_user_id", data.user.id)
       .maybeSingle();
+    // A failed lookup must not pass for "no identity": that would skip the
+    // subscription check. The handler turns this into delete_failed.
+    if (identityError) throw identityError;
     // Deletion must work even when the signup trigger never created an
     // identity row — the auth user is still deletable.
     return {
@@ -55,13 +59,14 @@ async function resolveCaller(
 async function hasActiveSubscription(identityId: string | null) {
   if (!identityId) return false;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data } = await supabaseAdmin
+  const { data, error } = await supabaseAdmin
     .from("poolvip_orders")
     .select("id")
     .eq("identity_id", identityId)
-    .eq("status", "active")
+    .in("status", ["active", "provisioning"])
     .eq("auto_renew", true)
     .limit(1);
+  if (error) throw error;
   return (data?.length ?? 0) > 0;
 }
 
@@ -93,10 +98,7 @@ export const Route = createFileRoute("/api/public/account/delete")({
 
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           if (caller.id) {
-            const { error } = await supabaseAdmin
-              .from("identities")
-              .delete()
-              .eq("id", caller.id);
+            const { error } = await supabaseAdmin.from("identities").delete().eq("id", caller.id);
             if (error) return json({ error: "delete_failed" }, 500);
           }
 
