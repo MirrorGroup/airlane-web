@@ -58,46 +58,58 @@ export type ReleaseInfo = {
   published_at: string;
   html_url: string;
   body: string;
+  prerelease: boolean;
   assets: ReleaseAsset[];
 };
 
 // Last-resort data so the download page never breaks if GitHub is down
-// and the cache is cold. Values from docs/web-release-handoff.md §1.
+// and the cache is cold. Mirrors the newest release line on GitHub.
 const FALLBACK: ReleaseInfo = {
-  tag_name: "v1.0.8",
-  name: "Airlane v1.0.8 Beta",
-  published_at: "2026-11-30T10:15:13Z",
-  html_url: `${RELEASES_REPO}/releases/tag/v1.0.8`,
+  tag_name: "v1.0.10-beta",
+  name: "Airlane v1.0.10 Beta",
+  published_at: "2026-12-27T11:09:30Z",
+  html_url: `${RELEASES_REPO}/releases/tag/v1.0.10-beta`,
   body: "",
+  prerelease: true,
   assets: [
     {
-      name: "Airlane_1.0.8_universal.dmg",
-      size: 77.1 * 1024 * 1024,
-      browser_download_url: `${MIRROR_BASE}${MIRROR_PATH}Airlane_1.0.8_universal.dmg`,
-      github_url: `${RELEASES_REPO}/releases/download/v1.0.8/Airlane_1.0.8_universal.dmg`,
+      name: "Airlane_1.0.10_universal.dmg",
+      size: 75.8 * 1024 * 1024,
+      browser_download_url: `${MIRROR_BASE}${MIRROR_PATH}Airlane_1.0.10_universal.dmg`,
+      github_url: `${RELEASES_REPO}/releases/download/v1.0.10-beta/Airlane_1.0.10_universal.dmg`,
       mirrors: buildMirrors(
-        "Airlane_1.0.8_universal.dmg",
-        `${RELEASES_REPO}/releases/download/v1.0.8/Airlane_1.0.8_universal.dmg`,
+        "Airlane_1.0.10_universal.dmg",
+        `${RELEASES_REPO}/releases/download/v1.0.10-beta/Airlane_1.0.10_universal.dmg`,
       ),
     },
     {
-      name: "Airlane_1.0.8_x64-setup.exe",
-      size: 25.6 * 1024 * 1024,
-      browser_download_url: `${MIRROR_BASE}${MIRROR_PATH}Airlane_1.0.8_x64-setup.exe`,
-      github_url: `${RELEASES_REPO}/releases/download/v1.0.8/Airlane_1.0.8_x64-setup.exe`,
+      name: "Airlane_1.0.10_x64-setup.exe",
+      size: 26.6 * 1024 * 1024,
+      browser_download_url: `${MIRROR_BASE}${MIRROR_PATH}Airlane_1.0.10_x64-setup.exe`,
+      github_url: `${RELEASES_REPO}/releases/download/v1.0.10-beta/Airlane_1.0.10_x64-setup.exe`,
       mirrors: buildMirrors(
-        "Airlane_1.0.8_x64-setup.exe",
-        `${RELEASES_REPO}/releases/download/v1.0.8/Airlane_1.0.8_x64-setup.exe`,
+        "Airlane_1.0.10_x64-setup.exe",
+        `${RELEASES_REPO}/releases/download/v1.0.10-beta/Airlane_1.0.10_x64-setup.exe`,
       ),
     },
     {
-      name: "Airlane_1.0.8_x64_en-US.msi",
-      size: 35.8 * 1024 * 1024,
-      browser_download_url: `${MIRROR_BASE}${MIRROR_PATH}Airlane_1.0.8_x64_en-US.msi`,
-      github_url: `${RELEASES_REPO}/releases/download/v1.0.8/Airlane_1.0.8_x64_en-US.msi`,
+      name: "Airlane_1.0.10_x64_en-US.msi",
+      size: 36.3 * 1024 * 1024,
+      browser_download_url: `${MIRROR_BASE}${MIRROR_PATH}Airlane_1.0.10_x64_en-US.msi`,
+      github_url: `${RELEASES_REPO}/releases/download/v1.0.10-beta/Airlane_1.0.10_x64_en-US.msi`,
       mirrors: buildMirrors(
-        "Airlane_1.0.8_x64_en-US.msi",
-        `${RELEASES_REPO}/releases/download/v1.0.8/Airlane_1.0.8_x64_en-US.msi`,
+        "Airlane_1.0.10_x64_en-US.msi",
+        `${RELEASES_REPO}/releases/download/v1.0.10-beta/Airlane_1.0.10_x64_en-US.msi`,
+      ),
+    },
+    {
+      name: "Airlane_1.0.10_amd64.deb",
+      size: 35.6 * 1024 * 1024,
+      browser_download_url: `${MIRROR_BASE}${MIRROR_PATH}Airlane_1.0.10_amd64.deb`,
+      github_url: `${RELEASES_REPO}/releases/download/v1.0.10-beta/Airlane_1.0.10_amd64.deb`,
+      mirrors: buildMirrors(
+        "Airlane_1.0.10_amd64.deb",
+        `${RELEASES_REPO}/releases/download/v1.0.10-beta/Airlane_1.0.10_amd64.deb`,
       ),
     },
   ],
@@ -111,6 +123,7 @@ const ANDROID_FALLBACK: ReleaseInfo = {
   published_at: "2026-12-22T23:19:22Z",
   html_url: `${RELEASES_REPO}/releases/tag/android-v1.0.9`,
   body: "",
+  prerelease: true,
   assets: [
     {
       name: "airlane-v1.0.9-arm64.apk",
@@ -127,6 +140,8 @@ const ANDROID_FALLBACK: ReleaseInfo = {
 
 let cache: { data: ReleaseInfo; at: number } | null = null;
 let inflight: Promise<ReleaseInfo> | null = null;
+let newestCache: { data: ReleaseInfo; at: number } | null = null;
+let newestInflight: Promise<ReleaseInfo> | null = null;
 let androidCache: { data: ReleaseInfo; at: number } | null = null;
 let androidInflight: Promise<ReleaseInfo> | null = null;
 
@@ -137,6 +152,7 @@ type RawRelease = {
   html_url: string;
   body?: string;
   draft?: boolean;
+  prerelease?: boolean;
   assets?: { name: string; size: number; browser_download_url: string }[];
 };
 
@@ -147,6 +163,7 @@ function mapRelease(raw: RawRelease): ReleaseInfo {
     published_at: raw.published_at,
     html_url: raw.html_url,
     body: raw.body ?? "",
+    prerelease: raw.prerelease ?? false,
     assets: (raw.assets ?? []).map((a) => ({
       name: a.name,
       size: a.size,
@@ -237,6 +254,44 @@ export async function getLatestRelease(): Promise<ReleaseInfo> {
   return inflight;
 }
 
+/**
+ * Newest desktop release line for the download page — includes betas.
+ * /latest skips prereleases, so this lists recent releases and picks the
+ * newest non-draft one not on the android-* line. The client update check
+ * (/api/releases/latest) deliberately keeps using getLatestRelease so
+ * stable-channel installs are never offered a beta.
+ */
+export async function getNewestRelease(): Promise<ReleaseInfo> {
+  if (newestCache && Date.now() - newestCache.at < CACHE_TTL_MS)
+    return newestCache.data;
+  if (!newestInflight) {
+    newestInflight = (async () => {
+      const res = await fetch(LIST_UPSTREAM, {
+        headers: {
+          accept: "application/vnd.github+json",
+          "user-agent": "airlane-web",
+        },
+      });
+      if (!res.ok) throw new Error(`github ${res.status}`);
+      const list = (await res.json()) as RawRelease[];
+      const newest = list.find(
+        (r) => !r.draft && !r.tag_name.startsWith("android-"),
+      );
+      if (!newest) throw new Error("no release");
+      return mapRelease(newest);
+    })()
+      .then((data) => {
+        newestCache = { data, at: Date.now() };
+        return data;
+      })
+      .catch(() => newestCache?.data ?? FALLBACK)
+      .finally(() => {
+        newestInflight = null;
+      });
+  }
+  return newestInflight;
+}
+
 export async function getAndroidRelease(): Promise<ReleaseInfo> {
   if (androidCache && Date.now() - androidCache.at < CACHE_TTL_MS)
     return androidCache.data;
@@ -255,16 +310,17 @@ export async function getAndroidRelease(): Promise<ReleaseInfo> {
 }
 
 /** Resolve a mirror path segment back to an upstream GitHub asset URL.
- *  Only names published in the latest or android release are accepted —
- *  the proxy is not open-ended. */
+ *  Only names published in the newest, latest-stable or android release
+ *  are accepted — the proxy is not open-ended. */
 export async function resolveAssetUrl(
   filename: string,
 ): Promise<{ url: string; size: number } | null> {
-  const [release, android] = await Promise.all([
+  const [newest, release, android] = await Promise.all([
+    getNewestRelease(),
     getLatestRelease(),
     getAndroidRelease(),
   ]);
-  const asset = [...release.assets, ...android.assets].find(
+  const asset = [...newest.assets, ...release.assets, ...android.assets].find(
     (a) => a.name === filename,
   );
   return asset ? { url: asset.github_url, size: asset.size } : null;

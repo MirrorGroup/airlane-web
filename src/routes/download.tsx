@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useLoaderData } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, Download, Github, Monitor, Smartphone } from "lucide-react";
+import { ArrowLeft, Download, Github, Monitor, Router, Smartphone } from "lucide-react";
 
 import { useI18n, useT } from "@/i18n";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -81,9 +81,22 @@ export function DownloadPage() {
   const notes = release?.body
     ? splitReleaseNotes(release.body, locale.startsWith("zh") ? "zh" : "en")
     : "";
-  const androidNotes = android?.body
-    ? splitReleaseNotes(android.body, locale.startsWith("zh") ? "zh" : "en")
-    : "";
+  // Android builds ship on two release lines: the dedicated android-v*
+  // prereleases and full-platform betas (e.g. v1.0.10-beta carries an apk).
+  // The card uses whichever line currently ships the newest APK.
+  const androidSrc =
+    [release, android]
+      .filter(
+        (r): r is ReleaseInfo =>
+          !!r && r.assets.some((a) => /\.apk$/i.test(a.name)),
+      )
+      .sort(
+        (a, b) => Date.parse(b.published_at) - Date.parse(a.published_at),
+      )[0] ?? android;
+  const androidNotes =
+    androidSrc === android && android?.body
+      ? splitReleaseNotes(android.body, locale.startsWith("zh") ? "zh" : "en")
+      : "";
 
   // Map release assets to platform cards by file extension — new platform
   // builds appear automatically as soon as GitHub ships them.
@@ -91,7 +104,8 @@ export function DownloadPage() {
     Windows: /\.(exe|msi)$/i,
     macOS: /\.(dmg|pkg)$/i,
     Linux: /\.(appimage|deb|rpm|flatpak)$/i,
-    Android: /\.apk$/i,
+    Android: /^(?!.*openwrt).*\.apk$/i,
+    OpenWRT: /openwrt.*\.(ipk|apk)$/i,
     iOS: /\.ipa$/i,
   };
 
@@ -118,6 +132,12 @@ export function DownloadPage() {
       name: "Android",
       arch: t("pages.download.platform.android.arch"),
       icon: Smartphone,
+      status: t("pages.download.status.developing"),
+    },
+    {
+      name: "OpenWRT",
+      arch: "aarch64 / armv7 / x86_64",
+      icon: Router,
       status: t("pages.download.status.developing"),
     },
     {
@@ -160,12 +180,18 @@ export function DownloadPage() {
             {t("pages.download.version", { v: release.tag_name })}
             {" · "}
             {new Date(release.published_at).toLocaleDateString()}
+            {release.prerelease && (
+              <>
+                {" · "}
+                <span className="text-brand font-semibold">Beta</span>
+              </>
+            )}
           </p>
         )}
 
         <div className="space-y-4">
           {platforms.map((p) => {
-            const src = p.name === "Android" ? android : release;
+            const src = p.name === "Android" ? androidSrc : release;
             const assets =
               src?.assets.filter((a) =>
                 platformAssetMatch[p.name]?.test(a.name),
@@ -185,11 +211,16 @@ export function DownloadPage() {
                       <p className="text-sm text-muted-foreground">{p.arch}</p>
                     </div>
                   </div>
-                  {p.name === "Android" && assets.length > 0 && android && (
+                  {p.name === "Android" && assets.length > 0 && androidSrc && (
                     <span className="text-xs font-mono text-muted-foreground text-right">
-                      {android.tag_name.replace(/^android-/, "")}
-                      {" · "}
-                      <span className="text-brand font-semibold">Beta</span>
+                      {androidSrc.tag_name.replace(/^(android-|v)/, "")}
+                      {(androidSrc.prerelease ||
+                        androidSrc.tag_name.startsWith("android-")) && (
+                        <>
+                          {" · "}
+                          <span className="text-brand font-semibold">Beta</span>
+                        </>
+                      )}
                     </span>
                   )}
                   {assets.length === 0 && (
@@ -252,6 +283,7 @@ export function DownloadPage() {
               {t("pages.download.releaseNotes")}
               <span className="font-mono text-xs font-normal text-muted-foreground">
                 {release?.tag_name}
+                {release?.prerelease && " · Beta"}
               </span>
             </h2>
             <div className="markdown-body mt-4">

@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
-import { getLatestRelease, getAndroidRelease } from "@/lib/releases";
+import { getNewestRelease, getAndroidRelease } from "@/lib/releases";
 
 export const getLatestReleaseFn = createServerFn({ method: "GET" }).handler(
   async () => {
@@ -8,7 +8,7 @@ export const getLatestReleaseFn = createServerFn({ method: "GET" }).handler(
     // GHProxy mirror as the primary button, everyone else GitHub direct.
     const country = getRequestHeaders().get("x-vercel-ip-country") ?? "";
     const [release, android] = await Promise.all([
-      getLatestRelease(),
+      getNewestRelease(),
       getAndroidRelease(),
     ]);
     return { release, android, primaryId: country === "CN" ? "ghproxy" : "github" };
