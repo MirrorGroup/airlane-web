@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { I18nProvider } from "@/i18n";
+import { ChatWidget } from "@/components/chat-widget";
 import { Toaster } from "@/components/ui/sonner";
 import { canonical } from "@/lib/seo";
 import { supabase } from "@/integrations/supabase/client";
@@ -234,6 +235,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <Outlet />
+        <ChatWidget />
         <Toaster position="top-center" richColors />
       </I18nProvider>
     </QueryClientProvider>

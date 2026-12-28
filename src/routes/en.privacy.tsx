@@ -69,6 +69,7 @@ const SECTIONS: Array<{ h: string; body: string[] }> = [
       "The website is hosted on Vercel; access logs are handled under Vercel's privacy policy.",
       "Sign-in may use Google OAuth, subject to Google's terms and privacy policy.",
       "Human verification uses Cloudflare Turnstile.",
+      "Support chat: messages you send in the chat window, any email address you choose to leave and basic browser information are stored in a support system we host ourselves. Message content is sent to a third-party AI service (Qiniu Cloud) to generate replies; please do not send passwords, subscription links or other sensitive information in chat.",
     ],
   },
   {
@@ -76,6 +77,7 @@ const SECTIONS: Array<{ h: string; body: string[] }> = [
     body: [
       "We use browser localStorage for your sign-in session and anonymous access token — not for tracking or advertising.",
       "The site does not use third-party advertising cookies.",
+      "The support chat window uses cookies to keep your conversation, not for advertising.",
     ],
   },
   {
@@ -124,7 +126,7 @@ function EnPrivacyPage() {
       <main className="pt-16">
         <article className="max-w-3xl mx-auto px-6 py-20">
           <h1 className="font-display text-4xl tracking-tight text-foreground">Privacy Policy</h1>
-          <p className="mt-3 text-sm text-muted-foreground">Last updated: September 2026</p>
+          <p className="mt-3 text-sm text-muted-foreground">Last updated: December 2026</p>
 
           <div className="mt-10 space-y-8">
             {SECTIONS.map((s) => (

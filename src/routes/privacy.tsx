@@ -69,6 +69,7 @@ const SECTIONS: Array<{ h: string; body: string[] }> = [
       "网站托管于 Vercel；访问日志由 Vercel 按其隐私政策处理。",
       "登录认证可能使用 Google OAuth，受其服务条款与隐私政策约束。",
       "人机验证使用 Cloudflare Turnstile。",
+      "在线客服：你在聊天窗中发送的消息、你选择留下的邮箱以及浏览器基本信息，保存在我们自行部署的客服系统中。消息内容会发送给第三方 AI 服务（七牛云）以生成回复；请不要在聊天中发送密码、订阅链接等敏感信息。",
     ],
   },
   {
@@ -76,6 +77,7 @@ const SECTIONS: Array<{ h: string; body: string[] }> = [
     body: [
       "我们使用浏览器 localStorage 保存你的登录会话与匿名访问令牌，不用于跟踪或广告。",
       "网站不使用第三方广告跟踪 Cookie。",
+      "在线客服聊天窗使用 Cookie 保留你的会话，不用于广告跟踪。",
     ],
   },
   {
@@ -124,7 +126,7 @@ function PrivacyPage() {
       <main className="pt-16">
         <article className="max-w-3xl mx-auto px-6 py-20">
           <h1 className="font-display text-4xl tracking-tight text-foreground">隐私政策</h1>
-          <p className="mt-3 text-sm text-muted-foreground">最后更新：2026 年 9 月</p>
+          <p className="mt-3 text-sm text-muted-foreground">最后更新：2026 年 12 月</p>
 
           <div className="mt-10 space-y-8">
             {SECTIONS.map((s) => (
