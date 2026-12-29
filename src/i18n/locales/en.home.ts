@@ -205,7 +205,7 @@ const dict: Record<string, string> = {
   "home.faq.q3": "What protocols does AirLane support?",
   "home.faq.a3": "It natively supports 38+ protocols including VLESS, VMess, Trojan, Hysteria2, TUIC v5, Shadowsocks, ShadowTLS, Reality, WireGuard, Trojan-Go, Naive, HTTP, and SOCKS, with Clash subscription format compatibility.",
   "home.faq.q4": "What platforms does AirLane support?",
-  "home.faq.a4": "Windows, macOS, Linux, Android, and iOS. Cross-device Mesh networking enables shared exits and resource pools.",
+  "home.faq.a4": "Windows, macOS, Linux, Android, iOS, and OpenWrt routers (iOS is currently in TestFlight beta). Cross-device Mesh networking enables shared exits and resource pools.",
   "home.faq.q5": "Is AirLane free?",
   "home.faq.a5": "The AirLane client is free to use. Subscription and service pricing depends on the node provider you connect to.",
   "home.faq.q6": "Can I migrate from Clash / Mihomo to AirLane?",

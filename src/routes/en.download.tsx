@@ -11,7 +11,7 @@ export const Route = createFileRoute("/en/download")({
       {
         name: "description",
         content:
-          "Download AirLane client for Windows, macOS, Linux, Android and iOS. A modern network orchestration platform built on sing-box.",
+          "Download AirLane client for Windows, macOS, Linux, Android, iOS and OpenWrt routers. A modern network orchestration platform built on sing-box.",
       },
       {
         property: "og:title",
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/en/download")({
       {
         property: "og:description",
         content:
-          "Available for Windows, macOS, Linux, Android and iOS. A modern network orchestration platform built on sing-box.",
+          "Available for Windows, macOS, Linux, Android, iOS and OpenWrt routers. A modern network orchestration platform built on sing-box.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonical("/en/download") },
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/en/download")({
       {
         name: "twitter:description",
         content:
-          "Available for Windows, macOS, Linux, Android and iOS. A modern network orchestration platform built on sing-box.",
+          "Available for Windows, macOS, Linux, Android, iOS and OpenWrt routers. A modern network orchestration platform built on sing-box.",
       },
       { name: "twitter:image", content: canonical("/brand/og-image-en.png") },
     ],

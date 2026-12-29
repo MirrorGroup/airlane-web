@@ -175,7 +175,7 @@ export function softwareApplicationSchema() {
     "@id": `${SITE_URL}/#software`,
     name: SITE_NAME,
     applicationCategory: "NetworkingApplication",
-    operatingSystem: "Windows, macOS, Linux, Android, iOS",
+    operatingSystem: "Windows, macOS, Linux, Android, iOS, OpenWrt",
     url: canonical("/download"),
     sameAs: ["https://mirrortek.uk/products/airlane"],
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },

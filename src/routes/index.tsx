@@ -467,6 +467,8 @@ function Hero() {
               <span>Android</span>
               <span className="text-ink/20">·</span>
               <span>iOS</span>
+              <span className="text-ink/20">·</span>
+              <span>OpenWrt</span>
             </div>
           </Reveal>
         </div>

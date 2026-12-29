@@ -19,7 +19,7 @@ export const Route = createFileRoute("/download")({
       {
         name: "description",
         content:
-          "下载 AirLane 客户端，支持 Windows、macOS、Linux、Android 与 iOS。基于 sing-box 的现代网络编排平台。",
+          "下载 AirLane 客户端，支持 Windows、macOS、Linux、Android、iOS 与 OpenWrt 路由器。基于 sing-box 的现代网络编排平台。",
       },
       {
         property: "og:title",
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/download")({
       {
         property: "og:description",
         content:
-          "支持 Windows、macOS、Linux、Android 与 iOS。基于 sing-box 的现代网络编排平台。",
+          "支持 Windows、macOS、Linux、Android、iOS 与 OpenWrt 路由器。基于 sing-box 的现代网络编排平台。",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonical("/download") },
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/download")({
       {
         name: "twitter:description",
         content:
-          "支持 Windows、macOS、Linux、Android 与 iOS。基于 sing-box 的现代网络编排平台。",
+          "支持 Windows、macOS、Linux、Android、iOS 与 OpenWrt 路由器。基于 sing-box 的现代网络编排平台。",
       },
       { name: "twitter:image", content: canonical("/brand/og-image.png") },
     ],
@@ -144,7 +144,7 @@ export function DownloadPage() {
       name: "iOS",
       arch: t("pages.download.platform.ios.arch"),
       icon: Smartphone,
-      status: t("pages.download.status.developing"),
+      status: t("pages.download.platform.ios.arch"),
     },
   ];
 

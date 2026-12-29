@@ -205,7 +205,7 @@ const dict: Record<string, string> = {
   "home.faq.q3": "AirLane 支持哪些协议？",
   "home.faq.a3": "原生支持 38+ 协议，包括 VLESS、VMess、Trojan、Hysteria2、TUIC v5、Shadowsocks、ShadowTLS、Reality、WireGuard、Trojan-Go、Naive、HTTP、SOCKS 等，并兼容 Clash 订阅链接格式。",
   "home.faq.q4": "AirLane 支持哪些平台？",
-  "home.faq.a4": "支持 Windows、macOS、Linux、Android 和 iOS。跨设备可通过 Mesh 组网功能实现共享出口和资源池。",
+  "home.faq.a4": "支持 Windows、macOS、Linux、Android、iOS 和 OpenWrt 路由器（iOS 目前在 TestFlight 内测）。跨设备可通过 Mesh 组网功能实现共享出口和资源池。",
   "home.faq.q5": "AirLane 是免费的吗？",
   "home.faq.a5": "AirLane 客户端免费使用。具体订阅和服务价格取决于你接入的节点提供商。",
   "home.faq.q6": "可以从 Clash / Mihomo 迁移到 AirLane 吗？",
