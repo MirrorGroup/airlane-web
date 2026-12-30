@@ -1,8 +1,10 @@
 // Release metadata source for the download page and the client update check.
 // Facts live in the public MirrorGroup/AirLane-releases repo; this module
 // caches the GitHub API response (anonymous limit is 60 req/hour/IP) and
-// rewrites asset URLs to our own mirror path so downloads work where
-// GitHub is unreachable.
+// rewrites asset URLs to our own mirror path. The mirror endpoint only
+// issues a 302 — it must never stream bytes through Vercel again (a few
+// hundred installer downloads burned the 10 GB Hobby origin-transfer
+// quota and got the whole site paused).
 
 const UPSTREAM =
   "https://api.github.com/repos/MirrorGroup/AirLane-releases/releases/latest";
@@ -40,14 +42,23 @@ const R2_MIRROR_BASE =
   process.env["R2_MIRROR_BASE"] ??
   "https://pub-3e3ada99d7284002a3dcc5c7a30e1ef9.r2.dev";
 
+export function ghProxyUrl(githubUrl: string): string {
+  return `${GHPROXY_BASE}${githubUrl}`;
+}
+
+export function r2Url(name: string): string | null {
+  return R2_MIRROR_BASE
+    ? `${R2_MIRROR_BASE.replace(/\/$/, "")}/${name}`
+    : null;
+}
+
 function buildMirrors(name: string, githubUrl: string): MirrorChannel[] {
   const mirrors: MirrorChannel[] = [
-    { id: "ghproxy", url: `${GHPROXY_BASE}${githubUrl}` },
+    { id: "ghproxy", url: ghProxyUrl(githubUrl) },
     { id: "github", url: githubUrl },
   ];
-  if (R2_MIRROR_BASE) {
-    mirrors.push({ id: "r2", url: `${R2_MIRROR_BASE.replace(/\/$/, "")}/${name}` });
-  }
+  const r2 = r2Url(name);
+  if (r2) mirrors.push({ id: "r2", url: r2 });
   mirrors.push({ id: "vercel", url: `${MIRROR_BASE}${MIRROR_PATH}${name}` });
   return mirrors;
 }
@@ -311,7 +322,7 @@ export async function getAndroidRelease(): Promise<ReleaseInfo> {
 
 /** Resolve a mirror path segment back to an upstream GitHub asset URL.
  *  Only names published in the newest, latest-stable or android release
- *  are accepted — the proxy is not open-ended. */
+ *  are accepted — the mirror is not open-ended. */
 export async function resolveAssetUrl(
   filename: string,
 ): Promise<{ url: string; size: number } | null> {

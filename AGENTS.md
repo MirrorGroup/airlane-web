@@ -16,3 +16,15 @@
 > `D:\projects\Airlane` are handled in a separate session — do not build or
 > publish mobile/desktop binaries here.
 <!-- SCOPE:END -->
+
+## 下载镜像 / Vercel 流量红线
+
+- `/api/releases/download/<file>` **只允许 302 重定向，禁止流式代理**。
+  穿流一次 67 MB 安装包会同时计入 Fast Origin Transfer（限额 10 GB/30 天）
+  和 Fast Data Transfer；约 200 次下载就烧穿 Hobby 限额、整站暂停。
+- 重定向优先级：R2 桶存在该文件（HEAD 探测）→ CN 访客走 GHProxy → 其余
+  GitHub 直链。桶 URL 见 `src/lib/releases.ts` 的 `R2_MIRROR_BASE`。
+- **发版后把资产上传到 R2 桶**（文件名与 GitHub asset 同名），镜像通道即
+  自动改走 Cloudflare，全球可达且零回源成本——这是最省钱的路径。
+- 客户端 `browser_download_url` 仍指向本站镜像路径，重定向对客户端透明，
+  URL 契约不变。
