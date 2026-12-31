@@ -6,6 +6,7 @@ const dict: Record<string, string> = {
   "pages.download.status.preview": "Entwicklervorschau",
   "pages.download.status.developing": "In Entwicklung",
   "pages.download.action.download": "Herunterladen",
+  "pages.download.action.testflight": "TestFlight beitreten",
   "pages.download.notes.title": "Hinweise",
   "pages.download.notes.item1": "• Dies ist derzeit eine Entwicklervorschau; einige Funktionen entwickeln sich noch weiter.",
   "pages.download.notes.item2": "• Wir empfehlen, es zunächst in einer Testumgebung oder auf einem nicht primären Gerät auszuprobieren.",

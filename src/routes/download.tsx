@@ -2,6 +2,7 @@ import { createFileRoute, Link, useLoaderData } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, Download, Github, Monitor, Router, Smartphone } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import { useI18n, useT } from "@/i18n";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -109,7 +110,14 @@ export function DownloadPage() {
     iOS: /\.ipa$/i,
   };
 
-  const platforms = [
+  const platforms: {
+    name: string;
+    arch: string;
+    icon: LucideIcon;
+    status: string;
+    link?: string;
+    linkLabel?: string;
+  }[] = [
     {
       name: "Windows",
       arch: t("pages.download.platform.windows.arch"),
@@ -145,6 +153,8 @@ export function DownloadPage() {
       arch: t("pages.download.platform.ios.arch"),
       icon: Smartphone,
       status: t("pages.download.platform.ios.arch"),
+      link: "https://testflight.apple.com/join/8zT3f2ps",
+      linkLabel: t("pages.download.action.testflight"),
     },
   ];
 
@@ -223,11 +233,22 @@ export function DownloadPage() {
                       )}
                     </span>
                   )}
-                  {assets.length === 0 && (
-                    <span className="block text-xs font-mono text-muted-foreground">
-                      {p.status}
-                    </span>
-                  )}
+                  {assets.length === 0 &&
+                    (p.link ? (
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="shrink-0 rounded-full bg-gradient-brand text-cream text-sm font-semibold px-5 py-2 hover:brightness-105 transition inline-flex items-center gap-2"
+                      >
+                        <Download className="size-4" />
+                        {p.linkLabel}
+                      </a>
+                    ) : (
+                      <span className="block text-xs font-mono text-muted-foreground">
+                        {p.status}
+                      </span>
+                    ))}
                 </div>
                 {assets.length > 0 && (
                   <div className="mt-4 space-y-2">

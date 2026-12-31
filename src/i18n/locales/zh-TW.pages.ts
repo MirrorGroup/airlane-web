@@ -6,6 +6,7 @@ const dict: Record<string, string> = {
   "pages.download.status.preview": "開發預覽版",
   "pages.download.status.developing": "開發中",
   "pages.download.action.download": "下載",
+  "pages.download.action.testflight": "加入 TestFlight",
   "pages.download.notes.title": "注意事項",
   "pages.download.notes.item1": "• 目前為開發預覽版，部分功能仍在迭代中。",
   "pages.download.notes.item2": "• 建議在測試環境或非主力裝置上先體驗。",
