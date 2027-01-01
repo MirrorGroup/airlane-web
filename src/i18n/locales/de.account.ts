@@ -158,6 +158,12 @@ const dict: Record<string, string> = {
   "redeem.err.exhausted": "Dieser Code ist vollständig eingelöst",
   "redeem.err.accountRequired": "Nur für registrierte Konten",
   "redeem.err.generic": "Einlösung fehlgeschlagen",
+  "pro.title": "AirLane Pro freischalten · Lifetime",
+  "pro.desc": "10 Geräte / 15 Konfigurationsvorlagen / 10 Cloud-Backups. Einmalzahlung, für immer (statt $9.99 nur $5.99).",
+  "pro.cta": "Jetzt upgraden",
+  "pro.paid": "Zahlung erhalten — Mitgliedschaft wird aktiviert (wenige Sekunden)…",
+  "pro.err.already": "Dieses Konto hat bereits Lifetime Pro",
+  "pro.err.generic": "Checkout konnte nicht geöffnet werden, bitte erneut versuchen",
 };
 
 export default dict;

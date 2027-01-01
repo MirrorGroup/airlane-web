@@ -73,6 +73,7 @@ import { Route as EnVmessClientRouteImport } from './routes/en.vmess-client'
 import { Route as EnWireguardClientRouteImport } from './routes/en.wireguard-client'
 import { Route as ApiAppLinksDotjsonRouteImport } from './routes/api/app/links[.]json'
 import { Route as ApiPublicBlogRouteImport } from './routes/api/public/blog'
+import { Route as ApiPublicCheckoutRouteImport } from './routes/api/public/checkout'
 import { Route as ApiPublicDocsRouteImport } from './routes/api/public/docs'
 import { Route as ApiPublicRedeemRouteImport } from './routes/api/public/redeem'
 import { Route as ApiReleasesLatestRouteImport } from './routes/api/releases/latest'
@@ -407,6 +408,11 @@ const ApiPublicBlogRoute = ApiPublicBlogRouteImport.update({
   path: '/api/public/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCheckoutRoute = ApiPublicCheckoutRouteImport.update({
+  id: '/api/public/checkout',
+  path: '/api/public/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicDocsRoute = ApiPublicDocsRouteImport.update({
   id: '/api/public/docs',
   path: '/api/public/docs',
@@ -540,6 +546,7 @@ export interface FileRoutesByFullPath {
   '/en/': typeof EnIndexRoute
   '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
   '/api/public/blog': typeof ApiPublicBlogRoute
+  '/api/public/checkout': typeof ApiPublicCheckoutRoute
   '/api/public/docs': typeof ApiPublicDocsRoute
   '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
@@ -614,6 +621,7 @@ export interface FileRoutesByTo {
   '/en': typeof EnIndexRoute
   '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
   '/api/public/blog': typeof ApiPublicBlogRoute
+  '/api/public/checkout': typeof ApiPublicCheckoutRoute
   '/api/public/docs': typeof ApiPublicDocsRoute
   '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
@@ -694,6 +702,7 @@ export interface FileRoutesById {
   '/en/': typeof EnIndexRoute
   '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
   '/api/public/blog': typeof ApiPublicBlogRoute
+  '/api/public/checkout': typeof ApiPublicCheckoutRoute
   '/api/public/docs': typeof ApiPublicDocsRoute
   '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
@@ -775,6 +784,7 @@ export interface FileRouteTypes {
     | '/en/'
     | '/api/app/links.json'
     | '/api/public/blog'
+    | '/api/public/checkout'
     | '/api/public/docs'
     | '/api/public/redeem'
     | '/api/releases/latest'
@@ -849,6 +859,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/api/app/links.json'
     | '/api/public/blog'
+    | '/api/public/checkout'
     | '/api/public/docs'
     | '/api/public/redeem'
     | '/api/releases/latest'
@@ -928,6 +939,7 @@ export interface FileRouteTypes {
     | '/en/'
     | '/api/app/links.json'
     | '/api/public/blog'
+    | '/api/public/checkout'
     | '/api/public/docs'
     | '/api/public/redeem'
     | '/api/releases/latest'
@@ -980,6 +992,7 @@ export interface RootRouteChildren {
   WireguardClientRoute: typeof WireguardClientRoute
   ApiAppLinksDotjsonRoute: typeof ApiAppLinksDotjsonRoute
   ApiPublicBlogRoute: typeof ApiPublicBlogRoute
+  ApiPublicCheckoutRoute: typeof ApiPublicCheckoutRoute
   ApiPublicDocsRoute: typeof ApiPublicDocsRoute
   ApiPublicRedeemRoute: typeof ApiPublicRedeemRoute
   ApiReleasesLatestRoute: typeof ApiReleasesLatestRoute
@@ -1441,6 +1454,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBlogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/checkout': {
+      id: '/api/public/checkout'
+      path: '/api/public/checkout'
+      fullPath: '/api/public/checkout'
+      preLoaderRoute: typeof ApiPublicCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/docs': {
       id: '/api/public/docs'
       path: '/api/public/docs'
@@ -1678,6 +1698,7 @@ const rootRouteChildren: RootRouteChildren = {
   WireguardClientRoute: WireguardClientRoute,
   ApiAppLinksDotjsonRoute: ApiAppLinksDotjsonRoute,
   ApiPublicBlogRoute: ApiPublicBlogRoute,
+  ApiPublicCheckoutRoute: ApiPublicCheckoutRoute,
   ApiPublicDocsRoute: ApiPublicDocsRoute,
   ApiPublicRedeemRoute: ApiPublicRedeemRoute,
   ApiReleasesLatestRoute: ApiReleasesLatestRoute,

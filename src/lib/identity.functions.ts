@@ -79,6 +79,21 @@ export async function getPlanLimits(plan: PlanName): Promise<PlanLimits> {
   }
 }
 
+/**
+ * Plan as the client should see it: paid pro lapses back to free once
+ * plan_expires_at passes; gifted/lifetime pro (null or far future) is
+ * unaffected. Lazy downgrade — no cron needed.
+ */
+export function effectivePlan(prof: {
+  plan: string;
+  plan_expires_at?: string | null;
+} | null): "free" | "pro" {
+  if (prof?.plan !== "pro") return "free";
+  if (prof.plan_expires_at && new Date(prof.plan_expires_at).getTime() <= Date.now())
+    return "free";
+  return "pro";
+}
+
 const ACCESS_TOKEN_TTL_MS = 90 * 24 * 60 * 60 * 1000;
 
 /**

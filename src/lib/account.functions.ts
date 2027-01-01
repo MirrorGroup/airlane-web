@@ -117,8 +117,8 @@ export const getAccountOverview = createServerFn({ method: "GET" })
         : sb.from("mesh_groups").select("id, name, invite_code, created_at"),
     ]);
 
-    const { getPlanLimits } = await import("@/lib/identity.functions");
-    const plan = profile?.plan === "pro" ? "pro" : "free";
+    const { getPlanLimits, effectivePlan } = await import("@/lib/identity.functions");
+    const plan = effectivePlan(profile);
     const limits = await getPlanLimits(plan);
 
     let parentEmail: string | null = null;

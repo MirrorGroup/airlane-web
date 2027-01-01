@@ -193,6 +193,12 @@ const dict: Record<string, string> = {
   "redeem.err.exhausted": "This code is fully redeemed",
   "redeem.err.accountRequired": "Registered accounts only",
   "redeem.err.generic": "Redemption failed, please try again",
+  "pro.title": "Upgrade to AirLane Pro · Lifetime",
+  "pro.desc": "10 devices / 15 config templates / 10 cloud backups. One-time purchase, forever (was $9.99, now $5.99).",
+  "pro.cta": "Upgrade now",
+  "pro.paid": "Payment received — activating your membership (a few seconds)…",
+  "pro.err.already": "This account already has lifetime Pro",
+  "pro.err.generic": "Could not open checkout, please try again",
 };
 
 export default dict;

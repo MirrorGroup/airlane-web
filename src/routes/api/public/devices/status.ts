@@ -39,7 +39,7 @@ export const Route = createFileRoute("/api/public/devices/status")({
 
         if (!device) return json({ error: "device_not_found" }, 404);
 
-        const { getPlanLimits } = await import("@/lib/identity.functions");
+        const { getPlanLimits, effectivePlan } = await import("@/lib/identity.functions");
 
         if (!device.owner_user_id) {
           return json({
@@ -52,11 +52,11 @@ export const Route = createFileRoute("/api/public/devices/status")({
 
         const { data: prof } = await supabaseAdmin
           .from("profiles")
-          .select("plan")
+          .select("plan, plan_expires_at")
           .eq("id", device.owner_user_id)
           .maybeSingle();
 
-        const plan = prof?.plan === "pro" ? "pro" : "free";
+        const plan = effectivePlan(prof);
         return json({
           ok: true,
           identity: "account",

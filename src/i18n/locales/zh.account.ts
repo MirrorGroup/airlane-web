@@ -181,6 +181,12 @@ const dict: Record<string, string> = {
   "redeem.err.exhausted": "该兑换码已被兑完",
   "redeem.err.accountRequired": "仅注册账号可兑换",
   "redeem.err.generic": "兑换失败，请稍后重试",
+  "pro.title": "升级 AirLane Pro · 终身会员",
+  "pro.desc": "10 台设备 / 15 个配置模板 / 10 个云备份。一次买断，永久有效（原价 $9.99，活动价 $5.99）。",
+  "pro.cta": "立即升级",
+  "pro.paid": "支付成功，会员正在开通（约几秒钟）…",
+  "pro.err.already": "当前账号已是终身会员",
+  "pro.err.generic": "收银台打开失败，请稍后重试",
 };
 
 export default dict;

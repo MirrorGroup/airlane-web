@@ -158,6 +158,12 @@ const dict: Record<string, string> = {
   "redeem.err.exhausted": "Este código ya se agotó",
   "redeem.err.accountRequired": "Solo cuentas registradas",
   "redeem.err.generic": "Error al canjear",
+  "pro.title": "Mejora a AirLane Pro · Vitalicio",
+  "pro.desc": "10 dispositivos / 15 plantillas / 10 copias en la nube. Pago único, para siempre (antes $9.99, ahora $5.99).",
+  "pro.cta": "Mejorar ahora",
+  "pro.paid": "Pago recibido — activando tu membresía (unos segundos)…",
+  "pro.err.already": "Esta cuenta ya tiene Pro vitalicio",
+  "pro.err.generic": "No se pudo abrir el pago, inténtalo de nuevo",
 };
 
 export default dict;

@@ -63,6 +63,16 @@ const REDEEM_ERR_KEYS: Record<string, string> = {
   unauthorized: "redeem.loginRequired",
 };
 
+async function postCheckout(): Promise<{ url?: string; error?: string }> {
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) return { error: "unauthorized" };
+  const res = await fetch("/api/public/checkout", {
+    method: "POST",
+    headers: { authorization: `Bearer ${data.session.access_token}` },
+  });
+  return (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+}
+
 async function postRedeem(code: string) {
   const { data } = await supabase.auth.getSession();
   if (!data.session) return { ok: false as const, error: "unauthorized" };
@@ -154,6 +164,14 @@ function AccountPage() {
 
   useEffect(() => {
     void refresh();
+    // Back from Stripe with ?pro=1 — the webhook lands a beat after
+    // redirect, so refresh once more after a short delay.
+    if (new URLSearchParams(window.location.search).get("pro") === "1") {
+      toast.success(t("pro.paid"));
+      window.history.replaceState(null, "", window.location.pathname);
+      const id = setTimeout(() => void refresh(), 3000);
+      return () => clearTimeout(id);
+    }
   }, [refresh]);
 
   async function startGuest() {
@@ -251,6 +269,22 @@ function AccountPage() {
     }
   }
 
+  async function buyPro() {
+    setBusy(true);
+    try {
+      const r = await postCheckout();
+      if (r.url) {
+        window.location.href = r.url;
+        return;
+      }
+      toast.error(t(r.error === "already_lifetime" ? "pro.err.already" : "pro.err.generic"));
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : String(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function submitRedeem(event: FormEvent) {
     event.preventDefault();
     const code = redeemInput.trim();
@@ -279,6 +313,9 @@ function AccountPage() {
 
   const profile = overview?.profile ?? null;
   const isMember = profile?.account_role === "member";
+  const isPro =
+    profile?.plan === "pro" &&
+    (!profile.plan_expires_at || new Date(profile.plan_expires_at).getTime() > Date.now());
 
   return (
     <main className="relative min-h-screen bg-background px-4 py-12">
@@ -362,6 +399,28 @@ function AccountPage() {
               <Stat label={t("account.usage.favorites")} value={overview?.counts.favorites ?? 0} />
               <Stat label={t("account.usage.groups")} value={overview?.counts.groups ?? 0} />
             </div>
+
+            {!isPro && (
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-primary/5 p-4">
+                <div>
+                  <p className="text-sm font-semibold text-foreground">{t("pro.title")}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {t("pro.desc")}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-muted-foreground line-through">$9.99</span>
+                  <span className="font-display text-lg font-semibold text-foreground">$5.99</span>
+                  <button
+                    onClick={buyPro}
+                    disabled={busy}
+                    className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+                  >
+                    {t("pro.cta")}
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="mt-6 rounded-2xl border border-border bg-background/60 p-4">
               <p className="text-sm font-medium text-foreground">{t("redeem.title")}</p>

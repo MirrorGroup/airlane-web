@@ -43,15 +43,15 @@ export const Route = createFileRoute("/api/public/pair/heartbeat")({
 
         // Echo the account plan + quota bundle back so the client picks up
         // upgrades and limit changes (e.g. free -> pro) without re-pairing.
-        const { getPlanLimits } = await import("@/lib/identity.functions");
+        const { getPlanLimits, effectivePlan } = await import("@/lib/identity.functions");
         let plan: "free" | "pro" | null = null;
         if (data.owner_user_id) {
           const { data: prof } = await supabaseAdmin
             .from("profiles")
-            .select("plan")
+            .select("plan, plan_expires_at")
             .eq("id", data.owner_user_id)
             .maybeSingle();
-          plan = prof?.plan === "pro" ? "pro" : "free";
+          plan = effectivePlan(prof);
         }
         const limits = await getPlanLimits(plan ?? "anonymous");
         return json({ ok: true, plan, limits });

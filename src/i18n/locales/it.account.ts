@@ -158,6 +158,12 @@ const dict: Record<string, string> = {
   "redeem.err.exhausted": "Questo codice è esaurito",
   "redeem.err.accountRequired": "Solo account registrati",
   "redeem.err.generic": "Riscatto non riuscito",
+  "pro.title": "Passa ad AirLane Pro · A vita",
+  "pro.desc": "10 dispositivi / 15 modelli di config / 10 backup cloud. Acquisto unico, per sempre (da 9,99 $ a 5,99 $).",
+  "pro.cta": "Aggiorna ora",
+  "pro.paid": "Pagamento ricevuto — attivazione abbonamento (pochi secondi)…",
+  "pro.err.already": "Questo account ha già Pro a vita",
+  "pro.err.generic": "Impossibile aprire il checkout, riprova",
 };
 
 export default dict;

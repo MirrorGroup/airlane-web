@@ -151,6 +151,12 @@ const dict: Record<string, string> = {
   "redeem.err.exhausted": "該兌換碼已被兌完",
   "redeem.err.accountRequired": "僅註冊帳號可兌換",
   "redeem.err.generic": "兌換失敗，請稍後重試",
+  "pro.title": "升級 AirLane Pro · 終身會員",
+  "pro.desc": "10 台裝置 / 15 個配置模板 / 10 個雲端備份。一次買斷，永久有效（原價 $9.99，活動價 $5.99）。",
+  "pro.cta": "立即升級",
+  "pro.paid": "付款成功，會員開通中（約幾秒鐘）…",
+  "pro.err.already": "當前帳號已是終身會員",
+  "pro.err.generic": "收銀台開啟失敗，請稍後重試",
 };
 
 export default dict;
