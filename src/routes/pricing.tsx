@@ -45,7 +45,14 @@ export const Route = createFileRoute("/pricing")({
 });
 
 const FREE_FEATS = ["pricing.feat.devices2", "pricing.feat.templates2", "pricing.feat.backups2"];
-const PRO_FEATS = ["pricing.feat.devices10", "pricing.feat.templates15", "pricing.feat.backups10", "pricing.feat.support"];
+const PRO_FEATS = [
+  "pricing.feat.poolFilter",
+  "pricing.feat.loadBalance",
+  "pricing.feat.devices10",
+  "pricing.feat.templates15",
+  "pricing.feat.backups10",
+  "pricing.feat.support",
+];
 
 export function PricingPage() {
   const t = useT();

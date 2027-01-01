@@ -70,6 +70,8 @@ const dict: Record<string, string> = {
   "pricing.feat.backups10": "10 backup cloud",
   "pricing.feat.support": "Supporto prioritario",
   "pricing.downloadHint": "Le funzioni locali sono gratuite per sempre. Pro a vita a 5,99 $ aumenta le quote cloud.",
+  "pricing.feat.poolFilter": "Filtri pool di uscita (regione / parola chiave / protocollo)",
+  "pricing.feat.loadBalance": "Bilanciamento multi-nodo (fino a 8 uscite insieme)",
 };
 
 export default dict;

@@ -70,6 +70,8 @@ const dict: Record<string, string> = {
   "pricing.feat.backups10": "10 個雲端備份",
   "pricing.feat.support": "優先支援",
   "pricing.downloadHint": "本地功能免費夠用？Pro 終身會員 $5.99 解鎖更大雲端配額。",
+  "pricing.feat.poolFilter": "出口池按條件篩選（地區/關鍵字/協議）",
+  "pricing.feat.loadBalance": "多節點負載均衡（最多 8 節點同時跑）",
 };
 
 export default dict;
