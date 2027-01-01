@@ -8,6 +8,7 @@ const dict: Record<string, string> = {
   "nav.download": "Télécharger AirLane",
   "nav.docs": "Consulter la documentation",
   "nav.blog": "Blog",
+  "nav.pricing": "Tarifs",
   "nav.github": "GitHub",
   "nav.account": "Compte",
   "nav.devices": "Appairage d'appareils",

@@ -26,6 +26,7 @@ import { Route as MigrateRouteImport } from './routes/migrate'
 import { Route as MigrationRouteImport } from './routes/migration'
 import { Route as MihomoAlternativeRouteImport } from './routes/mihomo-alternative'
 import { Route as NekoboxAlternativeRouteImport } from './routes/nekobox-alternative'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as Qv2rayAlternativeRouteImport } from './routes/qv2ray-alternative'
 import { Route as RedeemRouteImport } from './routes/redeem'
@@ -60,6 +61,7 @@ import { Route as EnMigrateRouteImport } from './routes/en.migrate'
 import { Route as EnMigrationRouteImport } from './routes/en.migration'
 import { Route as EnMihomoAlternativeRouteImport } from './routes/en.mihomo-alternative'
 import { Route as EnNekoboxAlternativeRouteImport } from './routes/en.nekobox-alternative'
+import { Route as EnPricingRouteImport } from './routes/en.pricing'
 import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
 import { Route as EnQv2rayAlternativeRouteImport } from './routes/en.qv2ray-alternative'
 import { Route as EnShadowsocksClientRouteImport } from './routes/en.shadowsocks-client'
@@ -172,6 +174,11 @@ const MihomoAlternativeRoute = MihomoAlternativeRouteImport.update({
 const NekoboxAlternativeRoute = NekoboxAlternativeRouteImport.update({
   id: '/nekobox-alternative',
   path: '/nekobox-alternative',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -344,6 +351,11 @@ const EnNekoboxAlternativeRoute = EnNekoboxAlternativeRouteImport.update({
   path: '/nekobox-alternative',
   getParentRoute: () => EnRoute,
 } as any)
+const EnPricingRoute = EnPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnPrivacyRoute = EnPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -505,6 +517,7 @@ export interface FileRoutesByFullPath {
   '/migration': typeof MigrationRoute
   '/mihomo-alternative': typeof MihomoAlternativeRoute
   '/nekobox-alternative': typeof NekoboxAlternativeRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/qv2ray-alternative': typeof Qv2rayAlternativeRoute
   '/redeem': typeof RedeemRoute
@@ -536,6 +549,7 @@ export interface FileRoutesByFullPath {
   '/en/migration': typeof EnMigrationRoute
   '/en/mihomo-alternative': typeof EnMihomoAlternativeRoute
   '/en/nekobox-alternative': typeof EnNekoboxAlternativeRoute
+  '/en/pricing': typeof EnPricingRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/qv2ray-alternative': typeof EnQv2rayAlternativeRoute
   '/en/shadowsocks-client': typeof EnShadowsocksClientRoute
@@ -583,6 +597,7 @@ export interface FileRoutesByTo {
   '/migration': typeof MigrationRoute
   '/mihomo-alternative': typeof MihomoAlternativeRoute
   '/nekobox-alternative': typeof NekoboxAlternativeRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/qv2ray-alternative': typeof Qv2rayAlternativeRoute
   '/redeem': typeof RedeemRoute
@@ -612,6 +627,7 @@ export interface FileRoutesByTo {
   '/en/migration': typeof EnMigrationRoute
   '/en/mihomo-alternative': typeof EnMihomoAlternativeRoute
   '/en/nekobox-alternative': typeof EnNekoboxAlternativeRoute
+  '/en/pricing': typeof EnPricingRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/qv2ray-alternative': typeof EnQv2rayAlternativeRoute
   '/en/shadowsocks-client': typeof EnShadowsocksClientRoute
@@ -663,6 +679,7 @@ export interface FileRoutesById {
   '/migration': typeof MigrationRoute
   '/mihomo-alternative': typeof MihomoAlternativeRoute
   '/nekobox-alternative': typeof NekoboxAlternativeRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/qv2ray-alternative': typeof Qv2rayAlternativeRoute
   '/redeem': typeof RedeemRoute
@@ -694,6 +711,7 @@ export interface FileRoutesById {
   '/en/migration': typeof EnMigrationRoute
   '/en/mihomo-alternative': typeof EnMihomoAlternativeRoute
   '/en/nekobox-alternative': typeof EnNekoboxAlternativeRoute
+  '/en/pricing': typeof EnPricingRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/qv2ray-alternative': typeof EnQv2rayAlternativeRoute
   '/en/shadowsocks-client': typeof EnShadowsocksClientRoute
@@ -746,6 +764,7 @@ export interface FileRouteTypes {
     | '/migration'
     | '/mihomo-alternative'
     | '/nekobox-alternative'
+    | '/pricing'
     | '/privacy'
     | '/qv2ray-alternative'
     | '/redeem'
@@ -777,6 +796,7 @@ export interface FileRouteTypes {
     | '/en/migration'
     | '/en/mihomo-alternative'
     | '/en/nekobox-alternative'
+    | '/en/pricing'
     | '/en/privacy'
     | '/en/qv2ray-alternative'
     | '/en/shadowsocks-client'
@@ -824,6 +844,7 @@ export interface FileRouteTypes {
     | '/migration'
     | '/mihomo-alternative'
     | '/nekobox-alternative'
+    | '/pricing'
     | '/privacy'
     | '/qv2ray-alternative'
     | '/redeem'
@@ -853,6 +874,7 @@ export interface FileRouteTypes {
     | '/en/migration'
     | '/en/mihomo-alternative'
     | '/en/nekobox-alternative'
+    | '/en/pricing'
     | '/en/privacy'
     | '/en/qv2ray-alternative'
     | '/en/shadowsocks-client'
@@ -903,6 +925,7 @@ export interface FileRouteTypes {
     | '/migration'
     | '/mihomo-alternative'
     | '/nekobox-alternative'
+    | '/pricing'
     | '/privacy'
     | '/qv2ray-alternative'
     | '/redeem'
@@ -934,6 +957,7 @@ export interface FileRouteTypes {
     | '/en/migration'
     | '/en/mihomo-alternative'
     | '/en/nekobox-alternative'
+    | '/en/pricing'
     | '/en/privacy'
     | '/en/qv2ray-alternative'
     | '/en/shadowsocks-client'
@@ -985,6 +1009,7 @@ export interface RootRouteChildren {
   MigrationRoute: typeof MigrationRoute
   MihomoAlternativeRoute: typeof MihomoAlternativeRoute
   NekoboxAlternativeRoute: typeof NekoboxAlternativeRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   Qv2rayAlternativeRoute: typeof Qv2rayAlternativeRoute
   RedeemRoute: typeof RedeemRoute
@@ -1136,6 +1161,13 @@ declare module '@tanstack/react-router' {
       path: '/nekobox-alternative'
       fullPath: '/nekobox-alternative'
       preLoaderRoute: typeof NekoboxAlternativeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1374,6 +1406,13 @@ declare module '@tanstack/react-router' {
       path: '/nekobox-alternative'
       fullPath: '/en/nekobox-alternative'
       preLoaderRoute: typeof EnNekoboxAlternativeRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/pricing': {
+      id: '/en/pricing'
+      path: '/pricing'
+      fullPath: '/en/pricing'
+      preLoaderRoute: typeof EnPricingRouteImport
       parentRoute: typeof EnRoute
     }
     '/en/privacy': {
@@ -1640,6 +1679,7 @@ interface EnRouteChildren {
   EnMigrationRoute: typeof EnMigrationRoute
   EnMihomoAlternativeRoute: typeof EnMihomoAlternativeRoute
   EnNekoboxAlternativeRoute: typeof EnNekoboxAlternativeRoute
+  EnPricingRoute: typeof EnPricingRoute
   EnPrivacyRoute: typeof EnPrivacyRoute
   EnQv2rayAlternativeRoute: typeof EnQv2rayAlternativeRoute
   EnShadowsocksClientRoute: typeof EnShadowsocksClientRoute
@@ -1665,6 +1705,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnMigrationRoute: EnMigrationRoute,
   EnMihomoAlternativeRoute: EnMihomoAlternativeRoute,
   EnNekoboxAlternativeRoute: EnNekoboxAlternativeRoute,
+  EnPricingRoute: EnPricingRoute,
   EnPrivacyRoute: EnPrivacyRoute,
   EnQv2rayAlternativeRoute: EnQv2rayAlternativeRoute,
   EnShadowsocksClientRoute: EnShadowsocksClientRoute,
@@ -1699,6 +1740,7 @@ const rootRouteChildren: RootRouteChildren = {
   MigrationRoute: MigrationRoute,
   MihomoAlternativeRoute: MihomoAlternativeRoute,
   NekoboxAlternativeRoute: NekoboxAlternativeRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   Qv2rayAlternativeRoute: Qv2rayAlternativeRoute,
   RedeemRoute: RedeemRoute,

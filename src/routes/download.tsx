@@ -327,6 +327,18 @@ export function DownloadPage() {
           </section>
         ) : null}
 
+        <div className="mt-10 rounded-2xl border border-primary/30 bg-primary/5 px-6 py-5 text-center">
+          <p className="text-sm text-muted-foreground">
+            {t("pricing.downloadHint")}{" "}
+            <Link
+              to={`${lp}/pricing`}
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              {t("nav.pricing")} →
+            </Link>
+          </p>
+        </div>
+
         <div className="mt-8 text-center">
           <a
             href="https://github.com/MirrorGroup/AirLane-releases"

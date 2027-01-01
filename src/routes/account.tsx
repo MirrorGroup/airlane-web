@@ -63,15 +63,7 @@ const REDEEM_ERR_KEYS: Record<string, string> = {
   unauthorized: "redeem.loginRequired",
 };
 
-async function postCheckout(): Promise<{ url?: string; error?: string }> {
-  const { data } = await supabase.auth.getSession();
-  if (!data.session) return { error: "unauthorized" };
-  const res = await fetch("/api/public/checkout", {
-    method: "POST",
-    headers: { authorization: `Bearer ${data.session.access_token}` },
-  });
-  return (await res.json().catch(() => ({}))) as { url?: string; error?: string };
-}
+import { postCheckout, BUY_KEY } from "@/lib/checkout";
 
 async function postRedeem(code: string) {
   const { data } = await supabase.auth.getSession();
@@ -125,6 +117,15 @@ function AccountPage() {
         setResources(res.resources);
         setGuest(null);
         setPendingGuestToken(token);
+        // Resume a Pro purchase started on /pricing before sign-in.
+        if (localStorage.getItem(BUY_KEY)) {
+          localStorage.removeItem(BUY_KEY);
+          const c = await postCheckout();
+          if (c.url) {
+            window.location.href = c.url;
+            return;
+          }
+        }
         // Finish a redemption started on /redeem before sign-in.
         const pendingCode = localStorage.getItem(REDEEM_KEY);
         if (pendingCode) {

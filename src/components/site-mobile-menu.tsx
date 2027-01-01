@@ -49,6 +49,9 @@ export function SiteMobileMenu() {
             <Link to={`${lp}/blog`} onClick={close} className="py-3.5 border-b border-ink/8">
               {t("nav.blog")}
             </Link>
+            <Link to={`${lp}/pricing`} onClick={close} className="py-3.5 border-b border-ink/8">
+              {t("nav.pricing")}
+            </Link>
             <Link to="/account" onClick={close} className="py-3.5 border-b border-ink/8">
               {t("nav.account")}
             </Link>

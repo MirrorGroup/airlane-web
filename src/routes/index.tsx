@@ -386,6 +386,9 @@ function Header() {
           <Link to={`${lp}/blog`} className="nav-glow">
             {t("nav.blog")}
           </Link>
+          <Link to={`${lp}/pricing`} className="nav-glow">
+            {t("nav.pricing")}
+          </Link>
         </nav>
         <div className="flex items-center gap-3">
           <Link
