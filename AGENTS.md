@@ -29,14 +29,20 @@
 - 客户端 `browser_download_url` 仍指向本站镜像路径，重定向对客户端透明，
   URL 契约不变。
 
-## Pro 会员付费链路
+## Pro 会员付费链路（本站自管，与 PoolVIP 无关）
 
-- 会员商品 = `poolvip_products` 里 `kind='membership'` 的隐藏 SKU（不上
-  PoolVIP 货架，period 用 `lifetime`）。改价=改 `direct_price`，无需改码。
-- `POST /api/public/checkout`（Bearer JWT）建 Stripe session → 托管收银页；
-  metadata 契约 `action=buy / product_id / identity_id` 与 PoolVIP webhook
-  对齐——**履约在 poolvip 仓库 `/api/webhooks/stripe`**：写订单 + 
-  `profiles.plan='pro'` + `plan_expires_at`，退款回写 free。
-- 需要 Vercel env `STRIPE_SECRET_KEY`（与 poolvip 同一 Stripe 账户）。
+- （Bearer JWT）建 Stripe session → 托管收银页；
+  价格内置在该文件（`PRO_PRICE_CENTS`，改价=改代码+账号页文案）。
+- 履约在**本站** `/api/webhooks/stripe`：`checkout.session.completed`
+  且 `metadata.action='buy_pro'` → `plan_purchases` 记账（session_id
+  幂等）+ `profiles.plan='pro'` + `plan_expires_at=2099`；
+  `charge.refunded` → 记 refunded_at + 降级 free（持有 gift_redemptions
+  的账号保留赠送的 Pro）。
+- Stripe Dashboard 需单独注册 webhook endpoint
+  `https://www.airlane.cloud/api/webhooks/stripe`（事件：
+  checkout.session.completed + charge.refunded）；Vercel env：
+  `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET`（可用与 PoolVIP 同一
+  Stripe 账户，但两侧链路完全独立）。
 - plan 判定统一走 `effectivePlan()`（identity.functions.ts）——过期 pro
   惰性降级为 free，无需定时任务；lifetime/赠码写 2099。
+

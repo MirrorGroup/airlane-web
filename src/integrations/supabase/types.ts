@@ -678,6 +678,53 @@ export type Database = {
           },
         ]
       }
+      plan_purchases: {
+        Row: {
+          id: string
+          user_id: string
+          stripe_session_id: string
+          stripe_payment_intent: string | null
+          amount_cents: number
+          currency: string
+          period: string
+          plan_expires_at: string | null
+          refunded_at: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          stripe_session_id: string
+          stripe_payment_intent?: string | null
+          amount_cents: number
+          currency?: string
+          period?: string
+          plan_expires_at?: string | null
+          refunded_at?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          stripe_session_id?: string
+          stripe_payment_intent?: string | null
+          amount_cents?: number
+          currency?: string
+          period?: string
+          plan_expires_at?: string | null
+          refunded_at?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_purchases_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plan_limits: {
         Row: {
           plan: string

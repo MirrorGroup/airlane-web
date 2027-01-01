@@ -77,6 +77,7 @@ import { Route as ApiPublicCheckoutRouteImport } from './routes/api/public/check
 import { Route as ApiPublicDocsRouteImport } from './routes/api/public/docs'
 import { Route as ApiPublicRedeemRouteImport } from './routes/api/public/redeem'
 import { Route as ApiReleasesLatestRouteImport } from './routes/api/releases/latest'
+import { Route as ApiWebhooksStripeRouteImport } from './routes/api/webhooks.stripe'
 import { Route as EnBlogIndexRouteImport } from './routes/en.blog.index'
 import { Route as EnBlogSlugRouteImport } from './routes/en.blog.$slug'
 import { Route as EnDocsIndexRouteImport } from './routes/en.docs.index'
@@ -428,6 +429,11 @@ const ApiReleasesLatestRoute = ApiReleasesLatestRouteImport.update({
   path: '/api/releases/latest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWebhooksStripeRoute = ApiWebhooksStripeRouteImport.update({
+  id: '/api/webhooks/stripe',
+  path: '/api/webhooks/stripe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnBlogIndexRoute = EnBlogIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -550,6 +556,7 @@ export interface FileRoutesByFullPath {
   '/api/public/docs': typeof ApiPublicDocsRoute
   '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
+  '/api/webhooks/stripe': typeof ApiWebhooksStripeRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/docs/$slug': typeof EnDocsSlugRoute
   '/en/blog/': typeof EnBlogIndexRoute
@@ -625,6 +632,7 @@ export interface FileRoutesByTo {
   '/api/public/docs': typeof ApiPublicDocsRoute
   '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
+  '/api/webhooks/stripe': typeof ApiWebhooksStripeRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/docs/$slug': typeof EnDocsSlugRoute
   '/en/blog': typeof EnBlogIndexRoute
@@ -706,6 +714,7 @@ export interface FileRoutesById {
   '/api/public/docs': typeof ApiPublicDocsRoute
   '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
+  '/api/webhooks/stripe': typeof ApiWebhooksStripeRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/docs/$slug': typeof EnDocsSlugRoute
   '/en/blog/': typeof EnBlogIndexRoute
@@ -788,6 +797,7 @@ export interface FileRouteTypes {
     | '/api/public/docs'
     | '/api/public/redeem'
     | '/api/releases/latest'
+    | '/api/webhooks/stripe'
     | '/en/blog/$slug'
     | '/en/docs/$slug'
     | '/en/blog/'
@@ -863,6 +873,7 @@ export interface FileRouteTypes {
     | '/api/public/docs'
     | '/api/public/redeem'
     | '/api/releases/latest'
+    | '/api/webhooks/stripe'
     | '/en/blog/$slug'
     | '/en/docs/$slug'
     | '/en/blog'
@@ -943,6 +954,7 @@ export interface FileRouteTypes {
     | '/api/public/docs'
     | '/api/public/redeem'
     | '/api/releases/latest'
+    | '/api/webhooks/stripe'
     | '/en/blog/$slug'
     | '/en/docs/$slug'
     | '/en/blog/'
@@ -996,6 +1008,7 @@ export interface RootRouteChildren {
   ApiPublicDocsRoute: typeof ApiPublicDocsRoute
   ApiPublicRedeemRoute: typeof ApiPublicRedeemRoute
   ApiReleasesLatestRoute: typeof ApiReleasesLatestRoute
+  ApiWebhooksStripeRoute: typeof ApiWebhooksStripeRoute
   ApiPublicAccountDeleteRoute: typeof ApiPublicAccountDeleteRoute
   ApiPublicDevicesResourcesRoute: typeof ApiPublicDevicesResourcesRoute
   ApiPublicDevicesStatusRoute: typeof ApiPublicDevicesStatusRoute
@@ -1482,6 +1495,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiReleasesLatestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/webhooks/stripe': {
+      id: '/api/webhooks/stripe'
+      path: '/api/webhooks/stripe'
+      fullPath: '/api/webhooks/stripe'
+      preLoaderRoute: typeof ApiWebhooksStripeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/blog/': {
       id: '/en/blog/'
       path: '/'
@@ -1702,6 +1722,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicDocsRoute: ApiPublicDocsRoute,
   ApiPublicRedeemRoute: ApiPublicRedeemRoute,
   ApiReleasesLatestRoute: ApiReleasesLatestRoute,
+  ApiWebhooksStripeRoute: ApiWebhooksStripeRoute,
   ApiPublicAccountDeleteRoute: ApiPublicAccountDeleteRoute,
   ApiPublicDevicesResourcesRoute: ApiPublicDevicesResourcesRoute,
   ApiPublicDevicesStatusRoute: ApiPublicDevicesStatusRoute,

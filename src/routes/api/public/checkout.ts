@@ -7,12 +7,15 @@ function json(body: unknown, status = 200) {
   });
 }
 
+// Promo pricing — bump both numbers together when the campaign ends.
+const PRO_PRICE_CENTS = 599;
+const PRO_NAME = "AirLane Pro Lifetime Membership";
+
 /**
  * POST /api/public/checkout — create a Stripe Checkout session for the
- * AirLane Pro membership SKU (the kind='membership' row in
- * poolvip_products) and return its hosted-page URL. Fulfillment happens
- * in the PoolVIP webhook on checkout.session.completed: it records the
- * order/payment and writes profiles.plan/plan_expires_at.
+ * lifetime Pro SKU and return its hosted-page URL. Fulfillment happens
+ * in this site's own /api/webhooks/stripe on checkout.session.completed
+ * (metadata.action='buy_pro'): it writes plan_purchases + profiles.plan.
  */
 export const Route = createFileRoute("/api/public/checkout")({
   server: {
@@ -31,20 +34,6 @@ export const Route = createFileRoute("/api/public/checkout")({
         );
         if (error || !data.user) return json({ error: "unauthorized" }, 401);
 
-        const { resolveIdentityByUserId } = await import("@/lib/identity.functions");
-        const identity = await resolveIdentityByUserId(data.user.id);
-        if (!identity) return json({ error: "account_required" }, 403);
-
-        const { data: product } = await supabaseAdmin
-          .from("poolvip_products")
-          .select("id, title, period, direct_price")
-          .eq("kind", "membership")
-          .eq("published", true)
-          .order("created_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
-        if (!product) return json({ error: "product_unavailable" }, 503);
-
         // Already lifetime pro? No point taking another payment.
         const { data: prof } = await supabaseAdmin
           .from("profiles")
@@ -62,7 +51,6 @@ export const Route = createFileRoute("/api/public/checkout")({
         const origin =
           request.headers.get("origin") ??
           `https://${request.headers.get("host") ?? "www.airlane.cloud"}`;
-        const title = (product.title as { zh?: string; en?: string }) ?? {};
 
         const { Stripe } = await import("stripe");
         const stripe = new Stripe(secret);
@@ -73,20 +61,12 @@ export const Route = createFileRoute("/api/public/checkout")({
               quantity: 1,
               price_data: {
                 currency: "usd",
-                unit_amount: Math.round(Number(product.direct_price) * 100),
-                product_data: {
-                  name: title.en || title.zh || "AirLane Pro Membership",
-                },
+                unit_amount: PRO_PRICE_CENTS,
+                product_data: { name: PRO_NAME },
               },
             },
           ],
-          // The PoolVIP webhook keys fulfillment off this metadata —
-          // action/product_id/identity_id must match its contract.
-          metadata: {
-            action: "buy",
-            product_id: product.id,
-            identity_id: identity.id,
-          },
+          metadata: { action: "buy_pro", user_id: data.user.id },
           customer_email: data.user.email ?? undefined,
           success_url: `${origin}/account?pro=1`,
           cancel_url: `${origin}/account`,
