@@ -166,6 +166,21 @@ const dict: Record<string, string> = {
   "account.backups.hide": "隐藏敏感字段",
   "account.backups.close": "关闭",
   "account.backups.loading": "解密中…",
+  "account.field.planUntil": "会员有效期至",
+  "redeem.title": "兑换码",
+  "redeem.desc": "输入兑换码，为当前账号升级会员。",
+  "redeem.placeholder": "输入兑换码",
+  "redeem.submit": "兑换",
+  "redeem.toAccount": "前往账号中心",
+  "redeem.success": "已升级为 Pro，有效期至 {until}",
+  "redeem.loginRequired": "请先登录后再兑换",
+  "redeem.err.already": "该账号已兑换过会员码",
+  "redeem.err.invalid": "兑换码无效",
+  "redeem.err.revoked": "该兑换码已作废",
+  "redeem.err.expired": "该兑换码已过期",
+  "redeem.err.exhausted": "该兑换码已被兑完",
+  "redeem.err.accountRequired": "仅注册账号可兑换",
+  "redeem.err.generic": "兑换失败，请稍后重试",
 };
 
 export default dict;

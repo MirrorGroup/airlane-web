@@ -603,6 +603,81 @@ export type Database = {
           },
         ]
       }
+      gift_codes: {
+        Row: {
+          code: string
+          batch: string
+          max_uses: number
+          used_count: number
+          plan: string
+          plan_until: string
+          expires_at: string | null
+          note: string | null
+          created_at: string
+          revoked_at: string | null
+        }
+        Insert: {
+          code: string
+          batch: string
+          max_uses?: number
+          used_count?: number
+          plan?: string
+          plan_until?: string
+          expires_at?: string | null
+          note?: string | null
+          created_at?: string
+          revoked_at?: string | null
+        }
+        Update: {
+          code?: string
+          batch?: string
+          max_uses?: number
+          used_count?: number
+          plan?: string
+          plan_until?: string
+          expires_at?: string | null
+          note?: string | null
+          created_at?: string
+          revoked_at?: string | null
+        }
+        Relationships: []
+      }
+      gift_redemptions: {
+        Row: {
+          id: string
+          code: string
+          identity_id: string
+          redeemed_at: string
+        }
+        Insert: {
+          id?: string
+          code: string
+          identity_id: string
+          redeemed_at?: string
+        }
+        Update: {
+          id?: string
+          code?: string
+          identity_id?: string
+          redeemed_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_redemptions_code_fkey"
+            columns: ["code"]
+            isOneToOne: false
+            referencedRelation: "gift_codes"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "gift_redemptions_identity_id_fkey"
+            columns: ["identity_id"]
+            isOneToOne: false
+            referencedRelation: "identities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plan_limits: {
         Row: {
           plan: string
@@ -759,6 +834,7 @@ export type Database = {
           id: string
           parent_account_id: string | null
           plan: string
+          plan_expires_at: string | null
           updated_at: string
         }
         Insert: {
@@ -769,6 +845,7 @@ export type Database = {
           id: string
           parent_account_id?: string | null
           plan?: string
+          plan_expires_at?: string | null
           updated_at?: string
         }
         Update: {
@@ -779,6 +856,7 @@ export type Database = {
           id?: string
           parent_account_id?: string | null
           plan?: string
+          plan_expires_at?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -817,6 +895,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      redeem_gift_code: {
+        Args: { p_code: string; p_user: string }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

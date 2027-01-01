@@ -143,6 +143,21 @@ const dict: Record<string, string> = {
   "account.backups.hide": "Скрыть конфиденциальные поля",
   "account.backups.close": "Закрыть",
   "account.backups.loading": "Расшифровка…",
+  "account.field.planUntil": "Подписка действует до",
+  "redeem.title": "Промокод",
+  "redeem.desc": "Введите подарочный код, чтобы улучшить этот аккаунт.",
+  "redeem.placeholder": "Введите код",
+  "redeem.submit": "Активировать",
+  "redeem.toAccount": "К аккаунту",
+  "redeem.success": "Обновлено до Pro, действует до {until}",
+  "redeem.loginRequired": "Войдите, чтобы активировать",
+  "redeem.err.already": "Этот аккаунт уже активировал код",
+  "redeem.err.invalid": "Неверный код",
+  "redeem.err.revoked": "Этот код отозван",
+  "redeem.err.expired": "Срок действия кода истёк",
+  "redeem.err.exhausted": "Код уже использован полностью",
+  "redeem.err.accountRequired": "Только для зарегистрированных аккаунтов",
+  "redeem.err.generic": "Не удалось активировать",
 };
 
 export default dict;

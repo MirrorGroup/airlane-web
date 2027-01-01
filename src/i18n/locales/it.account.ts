@@ -143,6 +143,21 @@ const dict: Record<string, string> = {
   "account.backups.hide": "Nascondi campi sensibili",
   "account.backups.close": "Chiudi",
   "account.backups.loading": "Decrittografia…",
+  "account.field.planUntil": "Piano valido fino al",
+  "redeem.title": "Riscatta codice",
+  "redeem.desc": "Inserisci un codice regalo per aggiornare questo account.",
+  "redeem.placeholder": "Inserisci il tuo codice",
+  "redeem.submit": "Riscatta",
+  "redeem.toAccount": "Vai all'account",
+  "redeem.success": "Aggiornato a Pro, valido fino al {until}",
+  "redeem.loginRequired": "Accedi per riscattare",
+  "redeem.err.already": "Questo account ha già riscattato un codice",
+  "redeem.err.invalid": "Codice non valido",
+  "redeem.err.revoked": "Questo codice è stato revocato",
+  "redeem.err.expired": "Questo codice è scaduto",
+  "redeem.err.exhausted": "Questo codice è esaurito",
+  "redeem.err.accountRequired": "Solo account registrati",
+  "redeem.err.generic": "Riscatto non riuscito",
 };
 
 export default dict;

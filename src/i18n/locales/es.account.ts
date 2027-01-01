@@ -143,6 +143,21 @@ const dict: Record<string, string> = {
   "account.backups.hide": "Ocultar campos sensibles",
   "account.backups.close": "Cerrar",
   "account.backups.loading": "Descifrando…",
+  "account.field.planUntil": "Plan válido hasta",
+  "redeem.title": "Canjear código",
+  "redeem.desc": "Introduce un código de regalo para mejorar esta cuenta.",
+  "redeem.placeholder": "Introduce tu código",
+  "redeem.submit": "Canjear",
+  "redeem.toAccount": "Ir a la cuenta",
+  "redeem.success": "Actualizado a Pro, válido hasta {until}",
+  "redeem.loginRequired": "Inicia sesión para canjear",
+  "redeem.err.already": "Esta cuenta ya canjeó un código",
+  "redeem.err.invalid": "Código no válido",
+  "redeem.err.revoked": "Este código fue revocado",
+  "redeem.err.expired": "Este código ha caducado",
+  "redeem.err.exhausted": "Este código ya se agotó",
+  "redeem.err.accountRequired": "Solo cuentas registradas",
+  "redeem.err.generic": "Error al canjear",
 };
 
 export default dict;

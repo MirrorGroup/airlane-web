@@ -178,6 +178,21 @@ const dict: Record<string, string> = {
   "account.backups.hide": "Hide sensitive fields",
   "account.backups.close": "Close",
   "account.backups.loading": "Decrypting…",
+  "account.field.planUntil": "Plan valid until",
+  "redeem.title": "Redeem code",
+  "redeem.desc": "Enter a gift code to upgrade this account.",
+  "redeem.placeholder": "Enter your code",
+  "redeem.submit": "Redeem",
+  "redeem.toAccount": "Go to account",
+  "redeem.success": "Upgraded to Pro, valid until {until}",
+  "redeem.loginRequired": "Please sign in to redeem",
+  "redeem.err.already": "This account already redeemed a code",
+  "redeem.err.invalid": "Invalid code",
+  "redeem.err.revoked": "This code has been revoked",
+  "redeem.err.expired": "This code has expired",
+  "redeem.err.exhausted": "This code is fully redeemed",
+  "redeem.err.accountRequired": "Registered accounts only",
+  "redeem.err.generic": "Redemption failed, please try again",
 };
 
 export default dict;

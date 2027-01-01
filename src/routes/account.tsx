@@ -51,6 +51,40 @@ export const Route = createFileRoute("/account")({
 type Overview = Awaited<ReturnType<typeof getAccountOverview>>;
 type GuestState = Awaited<ReturnType<typeof getGuestSession>>;
 
+const REDEEM_KEY = "airlane.redeem.code";
+
+const REDEEM_ERR_KEYS: Record<string, string> = {
+  already_redeemed: "redeem.err.already",
+  invalid_code: "redeem.err.invalid",
+  code_revoked: "redeem.err.revoked",
+  code_expired: "redeem.err.expired",
+  code_exhausted: "redeem.err.exhausted",
+  account_required: "redeem.err.accountRequired",
+  unauthorized: "redeem.loginRequired",
+};
+
+async function postRedeem(code: string) {
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) return { ok: false as const, error: "unauthorized" };
+  const res = await fetch("/api/public/redeem", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${data.session.access_token}`,
+    },
+    body: JSON.stringify({ code }),
+  });
+  const body = (await res.json().catch(() => ({}))) as {
+    ok?: boolean;
+    plan?: string;
+    until?: string;
+    error?: string;
+  };
+  return body.ok
+    ? { ok: true as const, plan: body.plan ?? "pro", until: (body.until ?? "").slice(0, 10) }
+    : { ok: false as const, error: body.error ?? "redeem_failed" };
+}
+
 function AccountPage() {
   const t = useT();
   const navigate = useNavigate();
@@ -68,6 +102,7 @@ function AccountPage() {
   const [anonMode, setAnonMode] = useState<"login" | "create">("login");
   const [anonRecoveryInput, setAnonRecoveryInput] = useState("");
   const [createdRecovery, setCreatedRecovery] = useState<string | null>(null);
+  const [redeemInput, setRedeemInput] = useState("");
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -80,6 +115,18 @@ function AccountPage() {
         setResources(res.resources);
         setGuest(null);
         setPendingGuestToken(token);
+        // Finish a redemption started on /redeem before sign-in.
+        const pendingCode = localStorage.getItem(REDEEM_KEY);
+        if (pendingCode) {
+          localStorage.removeItem(REDEEM_KEY);
+          const r = await postRedeem(pendingCode);
+          if (r.ok) {
+            toast.success(t("redeem.success", { until: r.until }));
+            setOverview(await getAccountOverview());
+          } else {
+            toast.error(t(REDEEM_ERR_KEYS[r.error] ?? "redeem.err.generic"));
+          }
+        }
         return;
       }
       setOverview(null);
@@ -204,6 +251,27 @@ function AccountPage() {
     }
   }
 
+  async function submitRedeem(event: FormEvent) {
+    event.preventDefault();
+    const code = redeemInput.trim();
+    if (!code) return;
+    setBusy(true);
+    try {
+      const r = await postRedeem(code);
+      if (r.ok) {
+        toast.success(t("redeem.success", { until: r.until }));
+        setRedeemInput("");
+        await refresh();
+      } else {
+        toast.error(t(REDEEM_ERR_KEYS[r.error] ?? "redeem.err.generic"));
+      }
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : String(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function signOut() {
     await supabase.auth.signOut();
     navigate({ to: "/auth", replace: true });
@@ -267,6 +335,12 @@ function AccountPage() {
                 label={t("account.field.plan")}
                 value={t(profile.plan === "pro" ? "account.plan.pro" : "account.plan.free")}
               />
+              {profile.plan_expires_at && (
+                <Field
+                  label={t("account.field.planUntil")}
+                  value={profile.plan_expires_at.slice(0, 10)}
+                />
+              )}
               <Field
                 label={t("account.field.role")}
                 value={t(isMember ? "account.role.member" : "account.role.owner")}
@@ -287,6 +361,25 @@ function AccountPage() {
               />
               <Stat label={t("account.usage.favorites")} value={overview?.counts.favorites ?? 0} />
               <Stat label={t("account.usage.groups")} value={overview?.counts.groups ?? 0} />
+            </div>
+
+            <div className="mt-6 rounded-2xl border border-border bg-background/60 p-4">
+              <p className="text-sm font-medium text-foreground">{t("redeem.title")}</p>
+              <form onSubmit={submitRedeem} className="mt-3 flex gap-2">
+                <input
+                  value={redeemInput}
+                  onChange={(e) => setRedeemInput(e.target.value)}
+                  placeholder={t("redeem.placeholder")}
+                  className="min-w-0 flex-1 rounded-full border border-input bg-background px-4 py-2 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+                />
+                <button
+                  type="submit"
+                  disabled={busy || !redeemInput.trim()}
+                  className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+                >
+                  {t("redeem.submit")}
+                </button>
+              </form>
             </div>
 
             {pendingGuestToken && (

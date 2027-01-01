@@ -136,6 +136,21 @@ const dict: Record<string, string> = {
   "account.backups.hide": "隱藏敏感欄位",
   "account.backups.close": "關閉",
   "account.backups.loading": "解密中…",
+  "account.field.planUntil": "會員有效期至",
+  "redeem.title": "兌換碼",
+  "redeem.desc": "輸入兌換碼，為目前帳號升級會員。",
+  "redeem.placeholder": "輸入兌換碼",
+  "redeem.submit": "兌換",
+  "redeem.toAccount": "前往帳號中心",
+  "redeem.success": "已升級為 Pro，有效期至 {until}",
+  "redeem.loginRequired": "請先登入後再兌換",
+  "redeem.err.already": "該帳號已兌換過會員碼",
+  "redeem.err.invalid": "兌換碼無效",
+  "redeem.err.revoked": "該兌換碼已作廢",
+  "redeem.err.expired": "該兌換碼已過期",
+  "redeem.err.exhausted": "該兌換碼已被兌完",
+  "redeem.err.accountRequired": "僅註冊帳號可兌換",
+  "redeem.err.generic": "兌換失敗，請稍後重試",
 };
 
 export default dict;

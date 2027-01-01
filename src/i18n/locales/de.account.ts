@@ -143,6 +143,21 @@ const dict: Record<string, string> = {
   "account.backups.hide": "Sensible Felder ausblenden",
   "account.backups.close": "Schließen",
   "account.backups.loading": "Entschlüsseln…",
+  "account.field.planUntil": "Plan gültig bis",
+  "redeem.title": "Code einlösen",
+  "redeem.desc": "Gib einen Geschenkcode ein, um dieses Konto zu aktualisieren.",
+  "redeem.placeholder": "Code eingeben",
+  "redeem.submit": "Einlösen",
+  "redeem.toAccount": "Zum Konto",
+  "redeem.success": "Auf Pro aktualisiert, gültig bis {until}",
+  "redeem.loginRequired": "Bitte anmelden, um einzulösen",
+  "redeem.err.already": "Dieses Konto hat bereits einen Code eingelöst",
+  "redeem.err.invalid": "Ungültiger Code",
+  "redeem.err.revoked": "Dieser Code wurde widerrufen",
+  "redeem.err.expired": "Dieser Code ist abgelaufen",
+  "redeem.err.exhausted": "Dieser Code ist vollständig eingelöst",
+  "redeem.err.accountRequired": "Nur für registrierte Konten",
+  "redeem.err.generic": "Einlösung fehlgeschlagen",
 };
 
 export default dict;

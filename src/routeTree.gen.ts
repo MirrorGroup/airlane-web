@@ -28,6 +28,7 @@ import { Route as MihomoAlternativeRouteImport } from './routes/mihomo-alternati
 import { Route as NekoboxAlternativeRouteImport } from './routes/nekobox-alternative'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as Qv2rayAlternativeRouteImport } from './routes/qv2ray-alternative'
+import { Route as RedeemRouteImport } from './routes/redeem'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShadowsocksClientRouteImport } from './routes/shadowsocks-client'
 import { Route as SingBoxGuiRouteImport } from './routes/sing-box-gui'
@@ -71,6 +72,7 @@ import { Route as EnVlessRealityClientRouteImport } from './routes/en.vless-real
 import { Route as EnVmessClientRouteImport } from './routes/en.vmess-client'
 import { Route as EnWireguardClientRouteImport } from './routes/en.wireguard-client'
 import { Route as ApiAppLinksDotjsonRouteImport } from './routes/api/app/links[.]json'
+import { Route as ApiPublicRedeemRouteImport } from './routes/api/public/redeem'
 import { Route as ApiReleasesLatestRouteImport } from './routes/api/releases/latest'
 import { Route as EnBlogIndexRouteImport } from './routes/en.blog.index'
 import { Route as EnBlogSlugRouteImport } from './routes/en.blog.$slug'
@@ -176,6 +178,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const Qv2rayAlternativeRoute = Qv2rayAlternativeRouteImport.update({
   id: '/qv2ray-alternative',
   path: '/qv2ray-alternative',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedeemRoute = RedeemRouteImport.update({
+  id: '/redeem',
+  path: '/redeem',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -393,6 +400,11 @@ const ApiAppLinksDotjsonRoute = ApiAppLinksDotjsonRouteImport.update({
   path: '/api/app/links.json',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicRedeemRoute = ApiPublicRedeemRouteImport.update({
+  id: '/api/public/redeem',
+  path: '/api/public/redeem',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiReleasesLatestRoute = ApiReleasesLatestRouteImport.update({
   id: '/api/releases/latest',
   path: '/api/releases/latest',
@@ -471,6 +483,7 @@ export interface FileRoutesByFullPath {
   '/nekobox-alternative': typeof NekoboxAlternativeRoute
   '/privacy': typeof PrivacyRoute
   '/qv2ray-alternative': typeof Qv2rayAlternativeRoute
+  '/redeem': typeof RedeemRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shadowsocks-client': typeof ShadowsocksClientRoute
   '/sing-box-gui': typeof SingBoxGuiRoute
@@ -514,6 +527,7 @@ export interface FileRoutesByFullPath {
   '/docs/': typeof DocsIndexRoute
   '/en/': typeof EnIndexRoute
   '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
+  '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/docs/$slug': typeof EnDocsSlugRoute
@@ -543,6 +557,7 @@ export interface FileRoutesByTo {
   '/nekobox-alternative': typeof NekoboxAlternativeRoute
   '/privacy': typeof PrivacyRoute
   '/qv2ray-alternative': typeof Qv2rayAlternativeRoute
+  '/redeem': typeof RedeemRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shadowsocks-client': typeof ShadowsocksClientRoute
   '/sing-box-gui': typeof SingBoxGuiRoute
@@ -584,6 +599,7 @@ export interface FileRoutesByTo {
   '/docs': typeof DocsIndexRoute
   '/en': typeof EnIndexRoute
   '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
+  '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/docs/$slug': typeof EnDocsSlugRoute
@@ -617,6 +633,7 @@ export interface FileRoutesById {
   '/nekobox-alternative': typeof NekoboxAlternativeRoute
   '/privacy': typeof PrivacyRoute
   '/qv2ray-alternative': typeof Qv2rayAlternativeRoute
+  '/redeem': typeof RedeemRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shadowsocks-client': typeof ShadowsocksClientRoute
   '/sing-box-gui': typeof SingBoxGuiRoute
@@ -660,6 +677,7 @@ export interface FileRoutesById {
   '/docs/': typeof DocsIndexRoute
   '/en/': typeof EnIndexRoute
   '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
+  '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
   '/en/docs/$slug': typeof EnDocsSlugRoute
@@ -694,6 +712,7 @@ export interface FileRouteTypes {
     | '/nekobox-alternative'
     | '/privacy'
     | '/qv2ray-alternative'
+    | '/redeem'
     | '/reset-password'
     | '/shadowsocks-client'
     | '/sing-box-gui'
@@ -737,6 +756,7 @@ export interface FileRouteTypes {
     | '/docs/'
     | '/en/'
     | '/api/app/links.json'
+    | '/api/public/redeem'
     | '/api/releases/latest'
     | '/en/blog/$slug'
     | '/en/docs/$slug'
@@ -766,6 +786,7 @@ export interface FileRouteTypes {
     | '/nekobox-alternative'
     | '/privacy'
     | '/qv2ray-alternative'
+    | '/redeem'
     | '/reset-password'
     | '/shadowsocks-client'
     | '/sing-box-gui'
@@ -807,6 +828,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/en'
     | '/api/app/links.json'
+    | '/api/public/redeem'
     | '/api/releases/latest'
     | '/en/blog/$slug'
     | '/en/docs/$slug'
@@ -839,6 +861,7 @@ export interface FileRouteTypes {
     | '/nekobox-alternative'
     | '/privacy'
     | '/qv2ray-alternative'
+    | '/redeem'
     | '/reset-password'
     | '/shadowsocks-client'
     | '/sing-box-gui'
@@ -882,6 +905,7 @@ export interface FileRouteTypes {
     | '/docs/'
     | '/en/'
     | '/api/app/links.json'
+    | '/api/public/redeem'
     | '/api/releases/latest'
     | '/en/blog/$slug'
     | '/en/docs/$slug'
@@ -915,6 +939,7 @@ export interface RootRouteChildren {
   NekoboxAlternativeRoute: typeof NekoboxAlternativeRoute
   PrivacyRoute: typeof PrivacyRoute
   Qv2rayAlternativeRoute: typeof Qv2rayAlternativeRoute
+  RedeemRoute: typeof RedeemRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ShadowsocksClientRoute: typeof ShadowsocksClientRoute
   SingBoxGuiRoute: typeof SingBoxGuiRoute
@@ -930,6 +955,7 @@ export interface RootRouteChildren {
   VmessClientRoute: typeof VmessClientRoute
   WireguardClientRoute: typeof WireguardClientRoute
   ApiAppLinksDotjsonRoute: typeof ApiAppLinksDotjsonRoute
+  ApiPublicRedeemRoute: typeof ApiPublicRedeemRoute
   ApiReleasesLatestRoute: typeof ApiReleasesLatestRoute
   ApiPublicAccountDeleteRoute: typeof ApiPublicAccountDeleteRoute
   ApiPublicDevicesResourcesRoute: typeof ApiPublicDevicesResourcesRoute
@@ -1072,6 +1098,13 @@ declare module '@tanstack/react-router' {
       path: '/qv2ray-alternative'
       fullPath: '/qv2ray-alternative'
       preLoaderRoute: typeof Qv2rayAlternativeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/redeem': {
+      id: '/redeem'
+      path: '/redeem'
+      fullPath: '/redeem'
+      preLoaderRoute: typeof RedeemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -1375,6 +1408,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAppLinksDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/redeem': {
+      id: '/api/public/redeem'
+      path: '/api/public/redeem'
+      fullPath: '/api/public/redeem'
+      preLoaderRoute: typeof ApiPublicRedeemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/releases/latest': {
       id: '/api/releases/latest'
       path: '/api/releases/latest'
@@ -1581,6 +1621,7 @@ const rootRouteChildren: RootRouteChildren = {
   NekoboxAlternativeRoute: NekoboxAlternativeRoute,
   PrivacyRoute: PrivacyRoute,
   Qv2rayAlternativeRoute: Qv2rayAlternativeRoute,
+  RedeemRoute: RedeemRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ShadowsocksClientRoute: ShadowsocksClientRoute,
   SingBoxGuiRoute: SingBoxGuiRoute,
@@ -1596,6 +1637,7 @@ const rootRouteChildren: RootRouteChildren = {
   VmessClientRoute: VmessClientRoute,
   WireguardClientRoute: WireguardClientRoute,
   ApiAppLinksDotjsonRoute: ApiAppLinksDotjsonRoute,
+  ApiPublicRedeemRoute: ApiPublicRedeemRoute,
   ApiReleasesLatestRoute: ApiReleasesLatestRoute,
   ApiPublicAccountDeleteRoute: ApiPublicAccountDeleteRoute,
   ApiPublicDevicesResourcesRoute: ApiPublicDevicesResourcesRoute,

@@ -90,7 +90,7 @@ export const getAccountOverview = createServerFn({ method: "GET" })
     const identity = await resolveIdentityByUserId(context.userId);
     const { data: profile } = await sb
       .from("profiles")
-      .select("id, email, display_name, plan, account_role, parent_account_id, created_at")
+      .select("id, email, display_name, plan, plan_expires_at, account_role, parent_account_id, created_at")
       .eq("id", context.userId)
       .maybeSingle();
 
