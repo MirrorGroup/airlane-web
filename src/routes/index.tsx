@@ -1332,7 +1332,7 @@ function Footer() {
             </p>
             <div className="mt-4 flex items-center gap-3">
               <a
-                href="https://x.com/airlanecloud"
+                href="https://x.com/SincySI"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (Twitter)"
@@ -1390,7 +1390,7 @@ function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://x.com/airlanecloud"
+                    href="https://x.com/SincySI"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-brand transition"

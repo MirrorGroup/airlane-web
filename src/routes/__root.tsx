@@ -125,7 +125,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@airlanecloud" },
+      { name: "twitter:site", content: "@SincySI" },
       { name: "twitter:title", content: "AirLane｜可视化流量调度客户端" },
       {
         name: "twitter:description",
