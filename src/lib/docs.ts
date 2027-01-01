@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { apiGet } from "@/lib/content-api";
 import type { Locale } from "@/i18n/config";
 
 export type DocSection = {
@@ -42,35 +43,26 @@ export function pick<T extends Record<string, unknown>>(
 }
 
 export async function fetchSections(): Promise<DocSection[]> {
-  const { data, error } = await supabase
-    .from("doc_sections")
-    .select("id, slug, title_zh, title_en, position")
-    .order("position", { ascending: true });
-  if (error) throw error;
-  return data ?? [];
+  const { sections } = await apiGet<{
+    sections: DocSection[];
+    pages: DocPage[];
+  }>("/api/public/docs");
+  return sections;
 }
 
 export async function fetchPages(): Promise<DocPage[]> {
-  const { data, error } = await supabase
-    .from("doc_pages")
-    .select(
-      "id, section_id, slug, title_zh, title_en, summary_zh, summary_en, body_zh, body_en, position, published, updated_at",
-    )
-    .order("position", { ascending: true });
-  if (error) throw error;
-  return data ?? [];
+  const { pages } = await apiGet<{
+    sections: DocSection[];
+    pages: DocPage[];
+  }>("/api/public/docs");
+  return pages;
 }
 
 export async function fetchPage(slug: string): Promise<DocPage | null> {
-  const { data, error } = await supabase
-    .from("doc_pages")
-    .select(
-      "id, section_id, slug, title_zh, title_en, summary_zh, summary_en, body_zh, body_en, position, published, updated_at",
-    )
-    .eq("slug", slug)
-    .maybeSingle();
-  if (error) throw error;
-  return data;
+  const { page } = await apiGet<{ page: DocPage | null }>(
+    `/api/public/docs?slug=${encodeURIComponent(slug)}`,
+  );
+  return page;
 }
 
 export async function isAdmin(): Promise<boolean> {

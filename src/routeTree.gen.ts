@@ -72,6 +72,8 @@ import { Route as EnVlessRealityClientRouteImport } from './routes/en.vless-real
 import { Route as EnVmessClientRouteImport } from './routes/en.vmess-client'
 import { Route as EnWireguardClientRouteImport } from './routes/en.wireguard-client'
 import { Route as ApiAppLinksDotjsonRouteImport } from './routes/api/app/links[.]json'
+import { Route as ApiPublicBlogRouteImport } from './routes/api/public/blog'
+import { Route as ApiPublicDocsRouteImport } from './routes/api/public/docs'
 import { Route as ApiPublicRedeemRouteImport } from './routes/api/public/redeem'
 import { Route as ApiReleasesLatestRouteImport } from './routes/api/releases/latest'
 import { Route as EnBlogIndexRouteImport } from './routes/en.blog.index'
@@ -400,6 +402,16 @@ const ApiAppLinksDotjsonRoute = ApiAppLinksDotjsonRouteImport.update({
   path: '/api/app/links.json',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBlogRoute = ApiPublicBlogRouteImport.update({
+  id: '/api/public/blog',
+  path: '/api/public/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDocsRoute = ApiPublicDocsRouteImport.update({
+  id: '/api/public/docs',
+  path: '/api/public/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRedeemRoute = ApiPublicRedeemRouteImport.update({
   id: '/api/public/redeem',
   path: '/api/public/redeem',
@@ -527,6 +539,8 @@ export interface FileRoutesByFullPath {
   '/docs/': typeof DocsIndexRoute
   '/en/': typeof EnIndexRoute
   '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
+  '/api/public/blog': typeof ApiPublicBlogRoute
+  '/api/public/docs': typeof ApiPublicDocsRoute
   '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
@@ -599,6 +613,8 @@ export interface FileRoutesByTo {
   '/docs': typeof DocsIndexRoute
   '/en': typeof EnIndexRoute
   '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
+  '/api/public/blog': typeof ApiPublicBlogRoute
+  '/api/public/docs': typeof ApiPublicDocsRoute
   '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
@@ -677,6 +693,8 @@ export interface FileRoutesById {
   '/docs/': typeof DocsIndexRoute
   '/en/': typeof EnIndexRoute
   '/api/app/links.json': typeof ApiAppLinksDotjsonRoute
+  '/api/public/blog': typeof ApiPublicBlogRoute
+  '/api/public/docs': typeof ApiPublicDocsRoute
   '/api/public/redeem': typeof ApiPublicRedeemRoute
   '/api/releases/latest': typeof ApiReleasesLatestRoute
   '/en/blog/$slug': typeof EnBlogSlugRoute
@@ -756,6 +774,8 @@ export interface FileRouteTypes {
     | '/docs/'
     | '/en/'
     | '/api/app/links.json'
+    | '/api/public/blog'
+    | '/api/public/docs'
     | '/api/public/redeem'
     | '/api/releases/latest'
     | '/en/blog/$slug'
@@ -828,6 +848,8 @@ export interface FileRouteTypes {
     | '/docs'
     | '/en'
     | '/api/app/links.json'
+    | '/api/public/blog'
+    | '/api/public/docs'
     | '/api/public/redeem'
     | '/api/releases/latest'
     | '/en/blog/$slug'
@@ -905,6 +927,8 @@ export interface FileRouteTypes {
     | '/docs/'
     | '/en/'
     | '/api/app/links.json'
+    | '/api/public/blog'
+    | '/api/public/docs'
     | '/api/public/redeem'
     | '/api/releases/latest'
     | '/en/blog/$slug'
@@ -955,6 +979,8 @@ export interface RootRouteChildren {
   VmessClientRoute: typeof VmessClientRoute
   WireguardClientRoute: typeof WireguardClientRoute
   ApiAppLinksDotjsonRoute: typeof ApiAppLinksDotjsonRoute
+  ApiPublicBlogRoute: typeof ApiPublicBlogRoute
+  ApiPublicDocsRoute: typeof ApiPublicDocsRoute
   ApiPublicRedeemRoute: typeof ApiPublicRedeemRoute
   ApiReleasesLatestRoute: typeof ApiReleasesLatestRoute
   ApiPublicAccountDeleteRoute: typeof ApiPublicAccountDeleteRoute
@@ -1408,6 +1434,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAppLinksDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/blog': {
+      id: '/api/public/blog'
+      path: '/api/public/blog'
+      fullPath: '/api/public/blog'
+      preLoaderRoute: typeof ApiPublicBlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/docs': {
+      id: '/api/public/docs'
+      path: '/api/public/docs'
+      fullPath: '/api/public/docs'
+      preLoaderRoute: typeof ApiPublicDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/redeem': {
       id: '/api/public/redeem'
       path: '/api/public/redeem'
@@ -1637,6 +1677,8 @@ const rootRouteChildren: RootRouteChildren = {
   VmessClientRoute: VmessClientRoute,
   WireguardClientRoute: WireguardClientRoute,
   ApiAppLinksDotjsonRoute: ApiAppLinksDotjsonRoute,
+  ApiPublicBlogRoute: ApiPublicBlogRoute,
+  ApiPublicDocsRoute: ApiPublicDocsRoute,
   ApiPublicRedeemRoute: ApiPublicRedeemRoute,
   ApiReleasesLatestRoute: ApiReleasesLatestRoute,
   ApiPublicAccountDeleteRoute: ApiPublicAccountDeleteRoute,
